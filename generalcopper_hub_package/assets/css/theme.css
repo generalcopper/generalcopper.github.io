@@ -1,0 +1,4511 @@
+:root {
+      --bg: #e9ecf3;
+      --bg2: #f7f8fb;
+      --card: rgba(255,255,255,0.9);
+      --card2: rgba(255,255,255,0.94);
+      --stroke: rgba(12,22,52,.10);
+      --text: rgba(12,16,26,.90);
+      --muted: rgba(12,16,26,.62);
+      --accent:#0a84ff;
+      --good:#34c759;
+      --warn:#ff9f0a;
+      --bad:#ff3b30;
+      --shadow: 0 18px 44px rgba(15,23,42,.16);
+      --radius: 20px;
+      --radius2: 24px;
+      --safe-top: env(safe-area-inset-top);
+      --safe-bot: env(safe-area-inset-bottom);
+      --banner-offset: 0px;
+      --hdrH: 92px;
+    }
+
+    * { box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin:0;
+      height:100%;
+      font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Avenir Next", Avenir, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background: transparent !important;
+      color: var(--text);
+      overflow-y: auto;
+      overflow-x: hidden;
+      max-width: 100vw;
+    }
+
+    /* ===== UNIFIED BACKGROUND (desktop + mobile IDENTICO) ===== */
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      z-index:-1;
+      pointer-events:none;
+      background:
+        radial-gradient(900px 900px at 20% 18%, rgba(10,132,255,.14), transparent),
+        radial-gradient(1100px 1100px at 82% 12%, rgba(52,199,89,.10), transparent),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    .wrap, main{
+      background: transparent !important;
+    }
+
+    .wrap {
+      max-width: 1360px;
+      width: min(96vw, 1360px);
+      margin: 0 auto;
+      padding: calc(14px + var(--safe-top) + var(--banner-offset)) 16px calc(26px + var(--safe-bot));
+    }
+
+    header.headerRow {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding: calc(6px + var(--safe-top) * 0.3) 0 8px;
+      margin-bottom: 12px;
+      min-height: 72px;
+      flex-wrap: nowrap;
+      width:100%;
+      min-width:0;
+    }
+
+    .headerRow .actions{
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      gap:8px;
+      flex:0 0 auto;
+      min-width:0;
+      width:auto;
+      overflow: visible;
+      padding-right: 8px;
+    }
+    .brand { display:flex; align-items:center; gap:12px; min-width:0; flex:1 1 auto; }
+    .brandLogo {
+      width: 80px; height: 80px;
+      border-radius: 0 !important;
+      flex: 0 0 auto;
+      display:block;
+      object-fit: contain;
+      background: transparent;
+      transform: translateY(-4px);
+    }
+    .titleWrap{ display:flex; flex-direction:column; gap:4px; justify-content:center; min-width:0; flex:1 1 auto; }
+    .title {
+      font-size: 40px;
+      line-height: 0.85;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: none;
+      display:flex;
+      flex-direction:column;
+      align-items:flex-start;
+      gap:2px;
+      word-break: break-word;
+      min-width:0;
+    }
+    .title .titleLine{
+      display:block;
+      line-height:1.05;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .title .titleLine.accent{ color: #0a84ff; }
+    .subtitle {
+      margin-top: 2px;
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .mobileWelcomeWrap{
+      display:none;
+      gap:8px;
+      margin-top: 6px;
+      width:100%;
+      max-width: 100%;
+    }
+    .mobileWelcome{
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--muted);
+      font-weight: 700;
+      background: rgba(0,0,0,.03);
+      border: 1px solid var(--stroke);
+      border-radius: 14px;
+      padding: 10px 12px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+    }
+    .mobileWelcome .highlight{ color: var(--text); font-weight: 800; }
+    .mobileWelcome .kpi{ color: var(--text); font-weight: 900; }
+    .mobileStatsLink{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:6px;
+      align-self:flex-start;
+      border:none;
+      border-radius: 999px;
+      padding: 10px 14px;
+      background: rgba(10,132,255,.12);
+      color: #0a84ff;
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: .01em;
+      box-shadow: 0 10px 18px rgba(10,132,255,.16);
+      cursor:pointer;
+      transition: transform .12s ease, box-shadow .16s ease;
+    }
+    .mobileStatsLink:active{ transform: translateY(1px); box-shadow: 0 8px 16px rgba(10,132,255,.14); }
+    .mobileStatsLink:focus-visible{ outline:2px solid rgba(10,132,255,.28); outline-offset:2px; }
+    @media (max-width: 820px){
+      body.role-operator #desktopSummaryCard,
+      body.role-operator .adminPanel,
+      body.role-operator #notifAdminBox,
+      body.role-operator .adminOnly,
+      body.role-operator [data-tab="admin"],
+      body.role-operator .tab-admin{
+        display:none !important;
+      }
+    }
+    @media (max-width: 820px){
+      body.role-admin .adminMobileHeader{ display:flex; }
+      body.role-admin .adminMobileStack{ gap:14px; }
+      body.role-admin #mobileSendCard{
+        display:flex;
+        flex-direction:column;
+        gap:12px;
+      }
+      body.role-admin #mobileSendCard .mobileSendShell{
+        display:flex;
+        flex-direction:column;
+        gap:12px;
+      }
+      body.role-admin #mobileSendCard .mobileSendTopbar{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:10px;
+      }
+      body.role-admin #mobileSendCard .mobileSendToolbar{
+        flex-direction:column;
+        align-items:stretch;
+        gap:8px;
+      }
+      body.role-admin #mobileSendCard .mobileSendToolbarBtns{
+        width:100%;
+        justify-content:stretch;
+        gap:8px;
+      }
+      body.role-admin #mobileSendCard .mobileSendToolbarBtns .btn{
+        width:100%;
+      }
+      body.role-admin #mobileSendCard .microActions{
+        justify-content:flex-start;
+      }
+      body.role-admin #mobileSendCard .mobileSendBody,
+      body.role-admin #mobileSendCard .mobileSendListPane{
+        max-height: none;
+      }
+    }
+    @media (max-width: 720px){
+      header.headerRow { gap:10px; padding-top: calc(6px + var(--safe-top)); min-height: 64px; }
+      .title { flex-direction:column; align-items:flex-start; text-align:left; width:auto; }
+      .titleWrap{ width:auto; text-align:left; align-items:flex-start; }
+      .subtitle{ text-align:left; }
+      .statusRow { gap:6px; }
+    }
+    @media (max-width: 640px){
+      header.headerRow{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        flex-wrap: nowrap;
+        gap: 10px;
+        padding: calc(8px + var(--safe-top) * 0.5) 0 8px;
+        min-height: 56px;
+        width:100%;
+      }
+      .wrap{
+        padding: calc(12px + var(--safe-top)) 14px calc(22px + var(--safe-bot));
+      }
+      .brand {
+        gap:10px;
+        min-width: 0;
+        flex: 1 1 auto;
+        align-items:center;
+      }
+      .brandLogo {
+        width:48px;
+        height:48px;
+        border-radius:0 !important;
+        transform: none;
+        object-fit: contain;
+        flex: 0 0 auto;
+      }
+      .titleWrap{
+        min-width:0;
+        overflow:hidden;
+        gap: 2px;
+      }
+      .title{
+        font-size: 32px;
+        line-height: 0.95;
+      }
+      .title .titleLine{ overflow-wrap: anywhere; }
+      .subtitle{ display:none; }
+      .statusRow {
+        flex: 0 0 auto;
+        display:flex;
+        align-items:center;
+        justify-content:flex-end;
+        flex-wrap: nowrap;
+        gap:8px;
+        padding: 0;
+        min-width: 0;
+        width:auto;
+      }
+      .mobileWelcomeWrap{ display:flex; flex-direction:column; }
+      .statusRow .pill,
+      .statusRow .pillQuiet,
+      .statusRow #pillPush,
+      .statusRow #pillSync,
+      .statusRow #pillOnline,
+      #headerTicker,
+      .headerTicker,
+      .headerMarquee,
+      .refreshText{
+        display:none !important;
+      }
+      .kv{ grid-template-columns: 1fr; }
+      .row2{ grid-template-columns: 1fr; }
+      .deskRowOpsSend{ display:block; }
+      #completedCard .bd,
+      #statsProdCard .bd{ max-height:none; overflow:visible; }
+      #btnHeaderRefresh.iconBtn{
+        width:44px;
+        height:44px;
+        min-width:44px;
+        min-height:44px;
+        border-radius: 14px;
+      }
+    }
+
+    /* iPad */
+    @media (min-width: 641px) and (max-width: 1024px){
+      .wrap{
+        padding: calc(14px + var(--safe-top) + var(--banner-offset)) 18px calc(24px + var(--safe-bot));
+      }
+      header.headerRow{
+        gap: 14px;
+        min-height: 68px;
+        align-items:center;
+      }
+      .brandLogo{ width: 72px; height: 72px; transform: translateY(-2px); }
+      .title{ font-size: 38px; line-height: 0.9; }
+      .subtitle{ font-size: 13px; line-height: 1.2; }
+      .mobileWelcomeWrap{ display:flex; flex-direction:column; }
+      .statusRow{ gap: 8px; }
+      #headerTicker,
+      .headerTicker,
+      .headerMarquee{ display:none !important; }
+      .deskRowOpsSend{ display:block; }
+      .kv{ grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+    }
+
+    /* Desktop */
+    @media (min-width: 1025px){
+      .wrap{
+        padding: calc(14px + var(--safe-top) + var(--banner-offset)) 18px calc(26px + var(--safe-bot));
+      }
+      header.headerRow{
+        gap: 14px;
+        min-height: 74px;
+      }
+      #completedCard .bd,
+      #statsProdCard .bd{
+        max-height: none;
+        overflow: visible;
+      }
+    }
+    @media (min-width: 1025px){
+      body.desktopAsMobile .wrap{
+        max-width: 820px;
+        margin: 0 auto;
+        padding-left: 16px;
+        padding-right: 16px;
+        display: block;
+      }
+      body.desktopAsMobile .headerRow{
+        width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      body.desktopAsMobile .grid,
+      body.desktopAsMobile .homeWrapOrMainContainer{
+        display: flex !important;
+        flex-direction: column;
+        gap: 12px;
+      }
+      body.desktopAsMobile .grid > *,
+      body.desktopAsMobile .homeWrapOrMainContainer > *,
+      body.desktopAsMobile .sideStack > *,
+      body.desktopAsMobile .deskRowOpsSend > *{
+        width: 100%;
+        max-width: 100%;
+      }
+      body.desktopAsMobile .sideStack{
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+      }
+      body.desktopAsMobile .deskRowOpsSend{
+        display: flex !important;
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+      }
+      body.desktopAsMobile .row2{
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      body.desktopAsMobile .homeWrapOrMainContainer,
+      body.desktopAsMobile .grid{
+        align-items: stretch;
+      }
+      body.desktopAsMobile .homeWrapOrMainContainer > *{
+        flex: 0 0 auto;
+      }
+      body.desktopAsMobile.adminDeskLayout .homeWrapOrMainContainer{
+        display: flex !important;
+        grid-template-columns: none;
+      }
+    }
+
+    .statusRow {
+      display:flex;
+      flex-wrap:nowrap;
+      gap:8px;
+      justify-content:flex-end;
+      align-items:center;
+      width:auto;
+      flex: 0 0 auto;
+      min-width: 0;
+      padding: 2px 0;
+      min-height:44px;
+    }
+    .pill {
+      padding: 7px 10px;
+      border: 1px solid var(--stroke);
+      border-radius: 999px;
+      background: rgba(0,0,0,.04);
+      font-size: 12px;
+      color: var(--muted);
+      display:flex;
+      gap:8px;
+      align-items:center;
+      white-space:nowrap;
+      flex: 0 1 auto;
+      min-width:0;
+    }
+    .pill span:last-child{ overflow:hidden; text-overflow:ellipsis; }
+    .iconBtn{
+      position: relative;
+      width: 36px;
+      height: 36px;
+      min-width: 36px;
+      min-height: 36px;
+      border-radius: 16px;
+      border: 1px solid var(--stroke);
+      background: rgba(0,0,0,.04);
+      color: rgba(0,0,0,.86);
+      font-size: 18px;
+      font-weight: 900;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      cursor:pointer;
+      transition: transform .14s cubic-bezier(.22,.61,.36,1), opacity .14s ease, box-shadow .16s ease;
+      box-shadow: 0 10px 20px rgba(0,0,0,.06);
+    }
+    .iconBtn:active{ transform: scale(.98); opacity:.92; box-shadow: 0 8px 16px rgba(0,0,0,.06); }
+    .iconBtn:focus-visible{ outline:2px solid rgba(10,132,255,.25); outline-offset:2px; }
+    .iconBtn .icon{ display:inline-flex; align-items:center; justify-content:center; line-height:1; }
+    .iconBtn.isSpinning .icon{ animation: spin .85s ease-in-out; }
+    .iconBtn .errBadge{
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      padding: 4px 6px;
+      border-radius: 12px;
+      background: #ff3b30;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+      box-shadow: 0 6px 14px rgba(255,59,48,.32);
+      display:none;
+      white-space: nowrap;
+    }
+    .iconBtn.hasError .errBadge{ display:inline-flex; }
+    #btnHeaderRefresh{
+      position: relative;
+      z-index: 2;
+    }
+    @media (max-width: 720px){
+      .iconBtn{ width: 44px; height: 44px; min-width:44px; min-height:44px; }
+    }
+    @media (prefers-reduced-motion: reduce){
+      .iconBtn{ transition: none; }
+      .iconBtn.isSpinning .icon{ animation:none; }
+    }
+  .pillBadge{
+      display:none;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--bad);
+      color: #fff;
+      font-weight: 900;
+      font-size: 11px;
+      align-items:center;
+      justify-content:center;
+      line-height:1;
+    }
+    .dot {
+      width:10px; height:10px; border-radius:999px;
+      background: rgba(255,255,255,.25);
+    }
+    .dot.ok { background: var(--good); }
+    .dot.warn { background: var(--warn); }
+    .dot.bad { background: var(--bad); }
+    .pillQuiet{
+      background: rgba(0,0,0,.04);
+      border-color: rgba(0,0,0,.08);
+      color: var(--muted);
+      padding: 6px 9px;
+    }
+
+    .grid {
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .grid > *{ min-width:0; }
+
+    .homeWrapOrMainContainer{ width:100%; }
+
+    .desktopShell{
+      display:grid;
+      grid-template-columns: 1fr;
+      align-items:start;
+      gap: 16px;
+    }
+
+    .desktopCol{
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+      min-width:0;
+    }
+
+    /* Assicura che "Ordini conclusi" e "Gestione magazzino" restino nello stesso flow con spaziatura coerente */
+    .mainCol{
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+      align-items:stretch;
+    }
+    .mainCol > #completedCard,
+    .mainCol > #warehouseCard{
+      position: relative;
+      display:flex;
+      flex-direction:column;
+      min-width:0;
+      z-index: auto;
+    }
+    .mainCol > #warehouseCard{ margin-top: 8px; }
+    @media (min-width: 900px){
+      .mainCol{ gap:16px; }
+      .mainCol > #warehouseCard{ margin-top: 10px; }
+    }
+
+    @media (min-width: 900px){
+      .desktopShell{
+        grid-template-columns: minmax(520px, 1fr) minmax(440px, 0.9fr);
+        gap: 18px;
+      }
+    }
+
+    @media (min-width: 1025px){
+      .title { font-size: 46px; }
+      #opsCard,
+      #warehouseCard{
+        min-height: clamp(360px, 52vh, 640px);
+        display:flex;
+        flex-direction:column;
+      }
+      #warehouseCard .bd{
+        flex:1;
+      }
+    }
+
+    @media (min-width: 1025px){
+      body.adminDeskLayout .homeWrapOrMainContainer {
+        display:grid;
+        grid-template-columns: minmax(560px, 44%) 1fr;
+        gap: 14px;
+        align-items:start;
+      }
+      body.adminDeskLayout .homeWrapOrMainContainer > *{ min-width:0; }
+      body.adminDeskLayout #mobileSendCard{
+        display:flex;
+        flex-direction:column;
+      }
+      body.adminDeskLayout #mobileSendList{
+        flex:1;
+        min-height:0;
+        overflow-y:auto;
+      }
+    }
+    @media (min-width: 1025px){
+      body.adminDeskLayout #mobileSendCard{
+        position: relative;
+        z-index: 2;
+        box-shadow: 0 18px 40px rgba(0,0,0,.12);
+        border: 1px solid rgba(10,132,255,.12);
+      }
+    }
+    @media (min-width: 1025px){
+      body.adminDeskLayout #statsProdCard{
+        position: relative;
+        z-index: 1;
+        opacity: 0.96;
+        box-shadow: 0 12px 28px rgba(0,0,0,.08);
+        max-height: clamp(320px, 48vh, 540px);
+        display:flex;
+        flex-direction:column;
+      }
+      body.adminDeskLayout #statsProdCard .bd{
+        max-height: clamp(260px, 42vh, 480px);
+      }
+    }
+
+    @media (min-width: 1025px){
+      body.adminDeskLayout #warehouseCard{
+        display:flex;
+        flex-direction:column;
+        min-height:0;
+        max-height: 52vh;
+      }
+      body.adminDeskLayout #warehouseCard .hd{
+        flex: 0 0 auto;
+      }
+      body.adminDeskLayout #warehouseCard .bd{
+        display:flex;
+        flex-direction:column;
+        flex: 1 1 auto;
+        min-height:0;
+      }
+      body.adminDeskLayout #warehouseBody{
+        flex: 1 1 auto;
+        min-height:0;
+        overflow-y:auto;
+        overscroll-behavior: contain;
+      }
+    }
+
+    .card {
+      border: 1px solid rgba(255,255,255,.8);
+      background: linear-gradient(180deg, var(--card) 0%, var(--card2) 100%);
+      backdrop-filter: blur(18px);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      box-sizing: border-box;
+      min-width: 0;
+    }
+    /* Gestione magazzino: evita clipping e aumenta l'area utile */
+    #warehouseCard{ overflow: visible; }
+    #warehouseCard .bd{ overflow: visible; padding-bottom: 16px; }
+    #warehouseBody{
+      min-height: 280px;
+      max-height: calc(100vh - 240px);
+      overflow-x: visible;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .card .hd {
+      padding: 14px 14px 10px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      border-bottom: 1px solid rgba(12,22,52,.06);
+      min-width: 0;
+    }
+    .card .hd h2 {
+      margin:0;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: .02em;
+      color: rgba(0,0,0,.88);
+      text-transform: uppercase;
+    }
+    .card .bd {
+      padding: 14px;
+      min-width: 0;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .heroCard .hd{
+      padding: 18px 18px 12px;
+      border-bottom: none;
+      align-items:flex-start;
+    }
+    .heroCard .bd{
+      padding: 4px 18px 18px;
+      gap:14px;
+    }
+    .introCard{
+      padding: 18px;
+    }
+    .introTop{
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+    }
+    .introTop .introTitle{
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      color: rgba(12,16,26,.92);
+    }
+    .introTop .introLead{
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .eyebrow{
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-weight: 900;
+      font-size: 12px;
+      color: rgba(12,16,26,.6);
+    }
+    .summaryGrid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .summaryTile{
+      border: 1px solid rgba(12,22,52,.06);
+      background: linear-gradient(145deg, rgba(255,255,255,.9), rgba(255,255,255,.82));
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    .summaryTile .t{
+      font-weight: 900;
+      letter-spacing: .01em;
+      color: rgba(12,16,26,.74);
+    }
+    .summaryValue{
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      color: rgba(12,16,26,.92);
+    }
+    .summaryActions{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 4px 0;
+    }
+
+    .primaryBtn {
+      width:100%;
+      border: none;
+      border-radius: 20px;
+      padding: 18px 18px;
+      background: linear-gradient(180deg, rgba(46,123,255,1), rgba(18,105,245,.9));
+      color: white;
+      font-weight: 900;
+      font-size: 19px;
+      letter-spacing: .02em;
+      box-shadow: 0 18px 36px rgba(46,123,255,.28);
+      cursor:pointer;
+      min-height: 56px;
+      transition: transform .15s cubic-bezier(.22,.61,.36,1), box-shadow .18s ease, filter .18s ease;
+    }
+    .primaryBtn:active { transform: translateY(1.5px) scale(.995); box-shadow: 0 12px 22px rgba(46,123,255,.2); }
+    .primaryBtn:focus-visible{ outline: 2px solid rgba(46,123,255,.35); outline-offset: 2px; }
+    .warnBanner{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:12px 12px;
+      border-radius:16px;
+      background: rgba(255,149,0,.12);
+      border:1px solid rgba(255,149,0,.28);
+      transition: opacity .18s ease, transform .2s cubic-bezier(.22,.61,.36,1);
+    }
+    .warnBanner .icon{ font-size:20px; line-height:1; }
+    .warnBanner .txt{ flex:1; min-width:0; }
+    .warnBanner .txt .t{ font-weight: 900; color: rgba(0,0,0,.88); }
+    .warnBanner .txt .s{ margin-top:2px; font-size:12px; color: rgba(0,0,0,.62); }
+    .alertBanner{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:12px;
+      border-radius:16px;
+      border:1px solid rgba(0,0,0,.08);
+      background: rgba(0,0,0,.04);
+      font-weight: 900;
+      letter-spacing: .01em;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.6);
+      transition: opacity .2s ease, transform .2s cubic-bezier(.22,.61,.36,1);
+    }
+    .alertBanner .label{ flex:1; min-width:0; word-break: break-word; }
+    .alertBanner .hint{ font-size: 12px; color: rgba(0,0,0,.7); font-weight:800; }
+    /* CODEX: banner sacchetto bianco */
+    .whiteBagBanner{
+      display:flex;
+      align-items:center;
+      justify-content:flex-start;
+      gap:14px;
+      flex-wrap:wrap;
+      width:100%;
+      padding:16px 16px;
+      margin: 0;
+      border-radius:18px;
+      background: rgba(255,255,255,.92);
+      border:1px solid rgba(255,255,255,.35);
+      color:#1c1c1e;
+      font-weight: 900;
+      letter-spacing: .01em;
+      box-shadow: inset 0 1px 0 rgba(0,0,0,.04), 0 12px 26px rgba(0,0,0,.06);
+      line-height: 1.25;
+      pointer-events: auto; /* CODEX: il banner resta cliccabile per la selezione */
+      word-break: break-word;
+    }
+    .whiteBagBanner .icon{ font-size:22px; }
+    .whiteBagBanner .txt{ display:flex; flex-direction:column; gap:4px; flex:1; min-width:0; }
+    .whiteBagBanner .txt .t{ font-size:15px; letter-spacing:.02em; }
+    .whiteBagBanner .txt .s{ font-size:13px; font-weight:800; opacity:.9; }
+    .fadeCard{ opacity:0; transform: translateY(6px); }
+    .fadeCard.show{ opacity:1; transform: translateY(0); }
+    .planMessage{
+      padding: 12px;
+      border-radius: 16px;
+      border:1px solid rgba(0,0,0,.06);
+      background: linear-gradient(180deg, rgba(0,0,0,.03), rgba(0,0,0,.01));
+      box-shadow: 0 12px 30px rgba(0,0,0,.08);
+      margin-bottom: 10px;
+    }
+    .planMessage .headline{ font-weight: 950; letter-spacing:.01em; }
+    .planMessage ul{ margin: 10px 0 0 18px; color: var(--muted); font-weight:800; padding-left: 12px; }
+    .planMessage li{ margin-bottom: 6px; }
+    .cardTopActions, .modalTopActions{ display:flex; gap:8px; align-items:center; }
+    .cardTopActions{ margin-left:auto; }
+    .miniBtn{
+      border:1px solid var(--stroke);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 12px;
+      line-height: 1;
+      cursor:pointer;
+      -webkit-tap-highlight-color: transparent;
+      white-space:nowrap;
+    }
+    .miniBtn:active{ transform: translateY(1px); }
+
+
+    .row2 {
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+      gap:10px;
+      min-width:0;
+    }
+    .btn {
+      border: 1px solid var(--stroke);
+      background: rgba(0,0,0,.04);
+      color: rgba(0,0,0,.88);
+      padding: 14px 12px;
+      border-radius: 16px;
+      font-weight: 800;
+      cursor:pointer;
+      min-height: 44px;
+    }
+    .btn:hover { background: rgba(0,0,0,.06); border-color: rgba(0,0,0,.12); }
+    .btn:active { transform: translateY(1px); background: rgba(0,0,0,.08); border-color: rgba(0,0,0,.14); }
+    .btn.good { background: rgba(32,201,151,.16); border-color: rgba(32,201,151,.35); }
+    .btn.good:hover { background: rgba(32,201,151,.18); border-color: rgba(32,201,151,.38); }
+    .btn.good:active { background: rgba(32,201,151,.20); border-color: rgba(32,201,151,.40); }
+    .btn.isBusy{ pointer-events:none; opacity:.82; cursor:default; }
+    .btn.isBusy .btnLabel{ display:inline-flex; align-items:center; justify-content:center; gap:10px; }
+    .btn.isBusy .miniSpinner{
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid rgba(0,0,0,.14);
+      border-top-color: rgba(0,0,0,.7);
+      animation: spin .75s linear infinite;
+      display:inline-block;
+    }
+    .btn.bad { background: rgba(255,77,79,.14); border-color: rgba(255,77,79,.35); }
+    .btn.bad:hover { background: rgba(255,77,79,.16); border-color: rgba(255,77,79,.38); }
+    .btn.bad:active { background: rgba(255,77,79,.18); border-color: rgba(255,77,79,.40); }
+    .btn.ghost { background: transparent; border-color: var(--stroke); }
+    .btn.ghost:hover { background: rgba(0,0,0,.04); border-color: rgba(0,0,0,.10); }
+    .btn.ghost:active { background: rgba(0,0,0,.06); border-color: rgba(0,0,0,.12); }
+
+    .bigStrip {
+      border-radius: 18px;
+      padding: 14px 14px;
+      border: 1px solid rgba(12,128,60,.72);
+      background: linear-gradient(120deg, #0f9f45, #0c8b3b 55%, #0a7331);
+      position: relative;
+      overflow:hidden;
+      cursor:pointer;
+      color: white;
+      box-shadow: 0 18px 38px rgba(12,128,60,.36);
+      transition: transform .12s ease, box-shadow .18s ease;
+    }
+    #prodStrip {
+      background: rgba(24, 207, 23, 0.40);
+      border-color: rgba(50, 232, 48, 0.65);
+      border-width: 1.5px;
+      box-shadow: 0 8px 20px rgba(24, 207, 23, 0.10);
+      color: white;
+    }
+    .bigStrip:active{ transform: translateY(1px); box-shadow: 0 12px 24px rgba(12,128,60,.28); }
+    .bigStrip .label {
+      font-weight: 900;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      opacity:1;
+    }
+    .bigStrip .marquee {
+      margin-top: 10px;
+      font-size: 18px;
+      font-weight: 900;
+      white-space: nowrap;
+      overflow: hidden;
+      position: relative;
+      padding-bottom: 2px;
+    }
+    .bigStrip .marquee span {
+      display:inline-block;
+      padding-left: 100%;
+      animation: marquee 16s linear infinite;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+    .bigStrip .meta {
+      margin-top: 10px;
+      font-size: 12px;
+      color: rgba(255,255,255,.94);
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    @media (max-width: 640px) {
+      #prodStrip {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "label count"
+          "marquee marquee"
+          "hint hint";
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 12px;
+        gap: 6px 10px;
+        overflow: hidden;
+        border-radius: 18px;
+        align-items: center;
+        touch-action: manipulation;
+      }
+      #prodStrip .label {
+        grid-area: label;
+        margin: 0;
+        min-width: 0;
+        line-height: 1.2;
+      }
+      #prodStrip .marquee {
+        grid-area: marquee;
+        min-width: 0;
+        max-width: 100%;
+        width: 100%;
+        margin-top: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.4) 3%, rgba(0,0,0,1) 12%, rgba(0,0,0,1) 88%, rgba(0,0,0,.4) 97%, transparent 100%);
+        -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.4) 3%, rgba(0,0,0,1) 12%, rgba(0,0,0,1) 88%, rgba(0,0,0,.4) 97%, transparent 100%);
+      }
+      #prodStrip .marquee span {
+        padding-left: 50%;
+        min-width: 100%;
+        will-change: transform;
+      }
+      #prodStrip .meta {
+        grid-area: count;
+        display: contents;
+        margin-top: 0;
+        gap: 0;
+      }
+      #prodStrip .metaCount {
+        grid-area: count;
+        justify-self: end;
+        min-width: 0;
+        line-height: 1.3;
+      }
+      #prodStrip .metaHint {
+        grid-area: hint;
+        min-width: 0;
+        line-height: 1.3;
+        opacity: .92;
+      }
+    }
+
+    .kv {
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      min-width:0;
+    }
+    .k {
+      border:1px solid rgba(255,255,255,.08);
+      background: rgba(0,0,0,.03);
+      border-radius: 16px;
+      padding: 10px 12px;
+    }
+    .k .t { font-size: 12px; color: var(--muted); font-weight:700; }
+    .k .v { margin-top: 4px; font-size: 18px; font-weight: 900; }
+
+    .list {
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      min-width:0;
+    }
+    .item {
+      border:1px solid rgba(255,255,255,.08);
+      background: rgba(0,0,0,.03);
+      border-radius: 16px;
+      padding: 12px;
+      overflow-wrap:anywhere;
+      min-width: 0;
+    }
+    .item .top {
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .item .name {
+      font-weight: 900;
+      font-size: 16px;
+      line-height:1.1;
+      word-break:break-word;
+    }
+    .item .sub {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+      word-break: break-word;
+    }
+    .notifList{ display:flex; flex-direction:column; gap:8px; }
+    .notifItem{
+      border:1px solid var(--stroke);
+      background:#fff;
+      border-radius:14px;
+      padding:10px 12px;
+    }
+    .notifItem.unread{ border-color: rgba(46,123,255,.38); box-shadow: 0 8px 18px rgba(46,123,255,.12); }
+    .notifTitle{ font-weight: 950; font-size: 14px; letter-spacing:.01em; }
+    .notifBody{ margin-top:6px; color: var(--muted); font-weight:800; font-size:13px; }
+    .notifMeta{ margin-top:8px; font-size:11px; color: var(--muted); display:flex; gap:8px; flex-wrap:wrap; }
+    .notifEmpty{ color: var(--muted); font-weight:800; }
+    .badge {
+      padding: 7px 10px;
+      border-radius: 999px;
+      border:1px solid var(--stroke);
+      background: rgba(0,0,0,.04);
+      font-size: 12px;
+      font-weight: 900;
+      white-space:nowrap;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      max-width:100%;
+      min-width:0;
+    }
+    .pressCard{
+      cursor:pointer;
+      transition: transform .16s cubic-bezier(.18,.69,.25,1), box-shadow .18s ease, background .18s ease, opacity .18s ease;
+      will-change: transform, opacity;
+    }
+    .pressCard:hover{ box-shadow: 0 14px 30px rgba(0,0,0,.12); }
+    .pressCard:active{
+      transform: scale(.99);
+      box-shadow: 0 12px 32px rgba(0,0,0,.14);
+    }
+    .rowPress{
+      cursor:pointer;
+      transition: background .14s ease, transform .14s ease, box-shadow .16s ease;
+    }
+    .rowPress:hover{ background: rgba(0,0,0,.03); }
+    .rowPress:active{ transform: translateY(1px); box-shadow: 0 10px 20px rgba(0,0,0,.08); }
+    .ellipsis{
+      overflow:hidden;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+    .rowsScroll{
+      max-height: clamp(260px, 45vh, 560px);
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 2px;
+    }
+    @media (max-width: 899px){
+      .rowsScroll{
+        max-height: none;
+      }
+    }
+    .rowsScroll::-webkit-scrollbar{ width: 10px; }
+    .rowsScroll::-webkit-scrollbar-thumb{ background: rgba(0,0,0,.12); border-radius: 999px; }
+    .rowsScroll::-webkit-scrollbar-track{ background: transparent; }
+    @media (prefers-reduced-motion: reduce){
+      .rowPress{ transition: none; }
+      .rowsScroll{ scroll-behavior: auto; }
+    }
+    .selectableLine{
+      position: relative;
+      overflow:hidden;
+    }
+    .selectableLine::after{
+      content:"";
+      position:absolute;
+      inset:-1px;
+      border-radius:16px;
+      background: linear-gradient(180deg, rgba(46,123,255,.08), rgba(46,123,255,.04));
+      opacity:0;
+      transition: opacity .16s ease, transform .16s ease;
+      z-index:0;
+    }
+    .selectableLine.selected{
+      border-color: rgba(46,123,255,.35);
+      box-shadow: 0 14px 30px rgba(46,123,255,.14);
+      background: rgba(46,123,255,.08);
+    }
+    .selectableLine.selected::after{
+      opacity:1;
+    }
+    .selectableLine .top,
+    .selectableLine .whiteBagBanner{ position:relative; z-index:1; }
+    .magGrid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:14px;
+    }
+    @media (min-width: 1180px){
+      .magGrid{ grid-template-columns: 0.85fr 1.15fr; align-items:start; }
+    }
+    .magBox{
+      border:1px solid rgba(0,0,0,.10);
+      border-radius:16px;
+      padding:12px;
+      background: rgba(0,0,0,.02);
+    }
+    .magTitle{
+      font-weight: 900;
+      font-size: 15px;
+      margin: 0 0 8px;
+      letter-spacing: .02em;
+    }
+    .magList{ display:flex; flex-direction:column; gap:8px; }
+    .magRow{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:10px;
+      padding:8px 10px;
+      border-radius:14px;
+      background:#fff;
+      border:1px solid rgba(0,0,0,.05);
+    }
+    .magRow .l{ font-weight:900; font-size:13px; color:rgba(0,0,0,.9); flex:1; min-width:0; }
+    .magRow .s{ color:var(--muted); font-size:12px; margin-top:4px; }
+    .magRow .v{ font-weight:1000; letter-spacing:.01em; white-space:nowrap; }
+    .magPill{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 10px;
+      border-radius:12px;
+      background:#fff;
+      border:1px solid rgba(0,0,0,.06);
+      font-size:12px;
+      font-weight:900;
+      color:rgba(0,0,0,.82);
+    }
+    .magBadge{ background: rgba(0,0,0,.06); border-radius:12px; padding:3px 8px; font-size:11px; font-weight:900; }
+    .magFilterBar{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      align-items:flex-end;
+      margin: 2px 0 10px;
+    }
+    .magFilterField{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      min-width:0;
+      flex:1 1 180px;
+    }
+    .magFilterLabel{
+      font-size:11px;
+      font-weight:900;
+      color: var(--muted);
+      letter-spacing:.06em;
+      text-transform: uppercase;
+    }
+    .magFilterInput{
+      width:100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--stroke);
+      background: #fff;
+      font-weight: 850;
+      color: rgba(0,0,0,.86);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+    }
+    .magFilterInput:focus-visible{ outline:2px solid rgba(10,132,255,.25); outline-offset:2px; }
+    .magFilterActions{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      flex:0 0 auto;
+      min-width:0;
+      flex-wrap:wrap;
+    }
+    .magResultBadge{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:8px 10px;
+      border-radius:12px;
+      background: rgba(0,0,0,.05);
+      border:1px solid var(--stroke);
+      font-weight:900;
+      font-size:12px;
+      white-space:nowrap;
+    }
+    .magFilterChips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top: 2px;
+    }
+    .magChip{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:8px 10px;
+      border-radius:12px;
+      background: rgba(10,132,255,.10);
+      border:1px solid rgba(10,132,255,.28);
+      color: rgba(0,0,0,.88);
+      font-weight:900;
+      font-size:12px;
+      cursor:pointer;
+    }
+    .magChip .x{
+      font-weight:1000;
+      opacity:.8;
+      line-height:1;
+    }
+    @media (max-width: 1180px){
+      .magFilterBar{ flex-direction:column; align-items:stretch; }
+      .magFilterActions{ justify-content:flex-start; }
+      .magFilterField{ flex:1 1 auto; }
+    }
+    .signaturePad{ touch-action: none; background:#fff; }
+    .whOverview{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      margin-top:6px;
+    }
+    .whKpiRow{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin: 4px 0 6px;
+    }
+    .whKpi{
+      border:1px solid rgba(0,0,0,.08);
+      background:linear-gradient(135deg, rgba(10,132,255,.08), rgba(10,132,255,.02));
+      color: rgba(0,0,0,.86);
+      border-radius:12px;
+      padding:8px 10px;
+      font-weight:900;
+      font-size:12px;
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      box-shadow: 0 10px 24px rgba(0,0,0,.06);
+    }
+    .whKpi .v{ font-size:15px; letter-spacing:.01em; }
+    /* Manager overview (Magazzino) — Apple/silicon */
+    :root{
+      --whOk: rgba(52,199,89,.95);
+      --whWarn: rgba(255,149,0,.95);
+      --whNon: rgba(255,59,48,.95);
+    }
+    .whMgr{
+      display:grid;
+      grid-template-columns: 1.35fr .65fr;
+      gap:12px;
+      margin: 10px 0 8px;
+    }
+    @media (max-width: 900px){
+      .whMgr{ grid-template-columns: 1fr; }
+    }
+    .whMgrCard{
+      background: rgba(255,255,255,.75);
+      border: 1px solid rgba(0,0,0,.06);
+      border-radius: 16px;
+      box-shadow: 0 10px 24px rgba(0,0,0,.06);
+      padding: 12px;
+      min-width:0;
+    }
+    .whMgrHead{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom: 10px;
+    }
+    .whMgrTitle{ font-weight:1000; font-size:13px; letter-spacing:.01em; }
+    .whMgrSub{ font-size:12px; color:var(--muted); margin-top:2px; }
+    .whMgrMeta{ font-size:12px; color:var(--muted); white-space:nowrap; }
+    .whMgrKpis{
+      display:grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap:8px;
+    }
+    @media (max-width: 900px){
+      .whMgrKpis{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    .whMgrKpi{
+      border-radius: 14px;
+      padding: 10px 10px;
+      background: #fff;
+      border: 1px solid rgba(0,0,0,.06);
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+      min-width:0;
+    }
+    .whMgrKpi .v{ font-weight:1000; font-size:16px; letter-spacing:.01em; font-variant-numeric: tabular-nums; }
+    .whMgrKpi .l{ font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .whMgrKpi[data-tone="ok"]{ background: linear-gradient(180deg, rgba(52,199,89,.14), rgba(255,255,255,1)); }
+    .whMgrKpi[data-tone="warn"]{ background: linear-gradient(180deg, rgba(255,149,0,.16), rgba(255,255,255,1)); }
+    .whMgrKpi[data-tone="non"]{ background: linear-gradient(180deg, rgba(255,59,48,.12), rgba(255,255,255,1)); }
+    .whMgrViz{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .whDonut{
+      width: 96px;
+      height: 96px;
+      border-radius: 999px;
+      background: conic-gradient(rgba(0,0,0,.08) 0 360deg);
+      position:relative;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,.06);
+      flex: 0 0 auto;
+    }
+    .whDonut::after{
+      content:"";
+      position:absolute;
+      inset: 14px;
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,.06);
+    }
+    .whDonutCenter{
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      gap:2px;
+      z-index:2;
+      text-align:center;
+      padding: 0 8px;
+    }
+    .whDonutCenter .v{ font-weight:1000; font-size:14px; font-variant-numeric: tabular-nums; }
+    .whDonutCenter .l{ font-size:11px; color:var(--muted); }
+    .whLegend{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      min-width:0;
+      flex:1 1 auto;
+    }
+    .whLegendItem{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-size:12px;
+      color: rgba(0,0,0,.86);
+      min-width:0;
+    }
+    .whDot{ width:10px; height:10px; border-radius:999px; background: var(--whOk); flex:0 0 auto; }
+    .whDot.warn{ background: var(--whWarn); }
+    .whDot.non{ background: var(--whNon); }
+    .whLegendItem .name{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .whLegendItem .val{ margin-left:auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+    @media print{
+      .whMgrCard{ box-shadow:none !important; background:#fff !important; }
+      .whDonut{ box-shadow:none !important; }
+    }
+
+    .whOverviewRow{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:10px 12px;
+      border-radius:14px;
+      background:#fff;
+      border:1px solid rgba(0,0,0,.06);
+      box-shadow: 0 12px 24px rgba(0,0,0,.05);
+      cursor:pointer;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+      width:100%;
+      text-align:left;
+    }
+    .whOverviewRow:hover{
+      transform: translateY(-2px);
+      box-shadow: 0 16px 32px rgba(0,0,0,.08);
+      border-color: rgba(10,132,255,.18);
+    }
+    .whOverviewRow:active{ transform: translateY(0); box-shadow: 0 10px 22px rgba(0,0,0,.07); }
+    .whOverviewName{ font-weight:1000; font-size:14px; letter-spacing:.01em; color:rgba(0,0,0,.9); }
+    .whOverviewSub{ font-size:12px; color:var(--muted); margin-top:4px; }
+    .whOverviewVal{ font-weight:1000; font-size:15px; white-space:nowrap; }
+    .whOverviewAll{
+      background:none;
+      border:none;
+      color: var(--accent);
+      font-weight:900;
+      font-size:13px;
+      padding:6px 6px 0;
+      cursor:pointer;
+      align-self:flex-start;
+      text-decoration:underline;
+    }
+    #whDetails{ margin-top:12px; }
+    .modal{
+      position: fixed;
+      inset: 0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 18px;
+      z-index: 99999;
+      background: rgba(0,0,0,.38);
+      backdrop-filter: blur(12px);
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .18s cubic-bezier(.22,.61,.36,1);
+    }
+    .modal.show{ opacity:1; pointer-events:auto; }
+    .modal.hidden{ display:none; }
+    .modalCard{
+      background: rgba(255,255,255,.94);
+      border-radius: 22px;
+      border: 1px solid rgba(0,0,0,.06);
+      box-shadow: 0 26px 60px rgba(0,0,0,.18);
+      width: min(820px, 100%);
+      max-height: 80vh;
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      backdrop-filter: blur(8px);
+    }
+    .modalTop{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding: 14px 16px 12px;
+      gap:12px;
+      border-bottom:1px solid rgba(0,0,0,.05);
+      background: rgba(255,255,255,.94);
+      position:sticky;
+      top:0;
+      z-index:2;
+    }
+    .modalTitle{ font-size:15px; font-weight:1000; letter-spacing:.01em; }
+    .modalSub{ font-size:12px; color:var(--muted); margin-top:4px; }
+    .calcHint,
+    .modalCalc{
+      margin-top: 4px;
+      font-size: 12px;
+      line-height: 1.2;
+      color: var(--muted);
+      font-weight: 600;
+      opacity: .95;
+      max-width: 100%;
+      word-break: break-word;
+    }
+    .modalClose{
+      border:none;
+      background: rgba(0,0,0,.06);
+      border-radius: 12px;
+      width:36px; height:36px;
+      font-size:18px;
+      font-weight:900;
+      cursor:pointer;
+    }
+    .modalBody{
+      padding: 14px 16px 18px;
+      overflow:auto;
+    }
+    .whModalSection{
+      margin-bottom:12px;
+      padding:12px;
+      border:1px solid rgba(0,0,0,.06);
+      border-radius:14px;
+      background:#fff;
+    }
+    .whModalSection .tit{
+      font-weight:900;
+      font-size:13px;
+      margin:0 0 8px;
+      color: rgba(0,0,0,.88);
+    }
+    .whModalRow{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      padding:8px 6px;
+      border-radius:10px;
+      border:1px dashed rgba(0,0,0,.05);
+      background: rgba(0,0,0,.02);
+      margin-top:6px;
+    }
+    .whModalRow:first-of-type{ margin-top:0; }
+    .whModalName{ font-weight:900; font-size:13px; color:rgba(0,0,0,.92); }
+    .whModalSub{ font-size:12px; color:var(--muted); margin-top:4px; }
+    .whModalVal{ font-weight:1000; white-space:nowrap; }
+    @media (min-width:1025px){
+      body.desktopV2 #warehouseCard #whDetails{ display:none !important; }
+    }
+
+    .blur {
+      filter: blur(10px);
+      opacity: .85;
+      transition: filter .12s ease, opacity .12s ease;
+    }
+    .blur.reveal {
+      filter: blur(0px);
+      opacity: 1;
+    }
+
+    /* Modals */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.45);
+      backdrop-filter: blur(10px);
+      z-index: 9999;
+      display:flex;
+      align-items:flex-end;
+      justify-content:center;
+      padding: 14px;
+      padding-bottom: calc(14px + var(--safe-bot));
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity .18s cubic-bezier(.22,.61,.36,1), visibility 0s linear .18s;
+    }
+
+    /* UI-FIX: Magazzino modal centrato su desktop (evita render top-left) */
+    #warehouseModal.overlay{ display:flex; }
+    @media (min-width: 900px){
+      #warehouseModal.overlay{ align-items:center; padding: 24px 18px; }
+      #warehouseModal .sheet{ max-height: 86vh; }
+    }
+    .overlay.show { opacity:1; visibility:visible; pointer-events:auto; transition-delay: 0s; }
+    .sheet {
+      width: min(980px, 100%);
+      max-width: 100vw;
+      max-height: 88vh;
+      background: #ffffff;
+      border: 1px solid var(--stroke);
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.18);
+      overflow:hidden;
+      display:flex;
+      flex-direction:column;
+      box-sizing: border-box;
+      transform: translateY(10px) scale(.995);
+      opacity: 0;
+      transition: transform .22s cubic-bezier(.22,.61,.36,1), opacity .2s ease;
+    }
+    .overlay.show .sheet{
+      transform: translateY(0) scale(1);
+      opacity:1;
+    }
+    @media (prefers-reduced-motion: reduce){
+      .overlay{ transition:none; }
+      .sheet{ transition:none; transform:none !important; }
+      .pressCard, .warnBanner, .alertBanner{ transition:none; }
+    }
+    .sheet .shd {
+      padding: 14px 14px 10px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      border-bottom: 1px solid rgba(0,0,0,.06);
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 2;
+    }
+    .sheet .shd .h {
+      font-weight: 1000;
+      letter-spacing: .02em;
+      font-size: 14px;
+      text-transform: uppercase;
+      opacity: .9;
+    }
+    .sheet .shd .titleCol{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      align-items:flex-start;
+      min-width:0;
+      flex:1;
+    }
+    .selCounter{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(46,123,255,.38);
+      background: rgba(46,123,255,.14);
+      color:#0a3a7d;
+      font-size:12px;
+      font-weight:900;
+      white-space:nowrap;
+    }
+    .selCounter strong{ font-size:13px; }
+    .sheet .shd .x {
+      width: 40px; height: 40px;
+      border-radius: 14px;
+      border: 1px solid var(--stroke);
+      background: rgba(0,0,0,.04);
+      color: rgba(0,0,0,.86);
+      font-size: 18px;
+      font-weight: 900;
+      cursor:pointer;
+    }
+    .sheet .sbd {
+      padding: 14px;
+      overflow:auto;
+    }
+    @media (max-width: 720px){
+      .sheet{border-radius: 18px; max-height: 90vh;}
+      .sheet .sbd{padding-bottom: calc(18px + var(--safe-bot));}
+    }
+    .stepTitle {
+      font-size: 18px;
+      font-weight: 950;
+      margin: 0 0 10px;
+    }
+    .muted {
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .radioRow {
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      margin-top: 12px;
+    }
+    .radio {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px solid var(--stroke);
+      background: rgba(0,0,0,.03);
+      cursor:pointer;
+      font-weight: 900;
+    }
+    .radio:hover { background: rgba(0,0,0,.06); border-color: rgba(0,0,0,.12); }
+    .radio:active { background: rgba(0,0,0,.08); border-color: rgba(0,0,0,.14); }
+    .radio input { accent-color: var(--accent); width:18px; height:18px; }
+    .divider {
+      height: 1px;
+      background: rgba(255,255,255,.08);
+      margin: 14px 0;
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(18px + var(--safe-bot));
+      z-index: 10050;
+      width: min(520px, calc(100% - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+      max-width: calc(100% - 24px - env(safe-area-inset-left) - env(safe-area-inset-right));
+      border: 1px solid var(--stroke);
+      background: #ffffff;
+      color: rgba(0,0,0,.90);
+      border-radius: 18px;
+      padding: 12px 14px;
+      padding-left: max(14px, env(safe-area-inset-left));
+      padding-right: max(14px, env(safe-area-inset-right));
+      box-shadow: 0 18px 40px rgba(0,0,0,.18);
+      display:none;
+    }
+    .toast.show { display:block; }
+    .toast .tt { font-weight: 950; }
+    .toast .tb { margin-top: 6px; color: var(--muted); font-weight: 700; font-size: 13px; }
+    #toastTitle {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Startup legal screen */
+    #startup {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 20px;
+      background: radial-gradient(1000px 700px at 50% -20%, rgba(46,123,255,.35), rgba(46,123,255,0) 55%),
+                  linear-gradient(180deg, rgba(0,0,0,.75), rgba(0,0,0,.45));
+      backdrop-filter: blur(14px);
+    }
+    .startupCard {
+      width: min(780px, 100%);
+      border-radius: 26px;
+      border: 1px solid var(--stroke);
+      background: #ffffff;
+      box-shadow: 0 20px 60px rgba(0,0,0,.18);
+      overflow:hidden;
+    }
+    .startupCard .a {
+      padding: 18px 18px 12px;
+      font-weight: 1000;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      color: rgba(0,0,0,.90);
+      border-bottom: 1px solid rgba(0,0,0,.06);
+    }
+    .startupCard .b {
+      padding: 18px;
+      color: rgba(0,0,0,.88);
+      font-weight: 750;
+      line-height: 1.35;
+    }
+    .bootBar {
+      height: 10px;
+      background: rgba(255,255,255,.10);
+      border-radius: 999px;
+      overflow:hidden;
+      margin-top: 14px;
+    }
+    .bootBar > div {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, rgba(46,123,255,1), rgba(32,201,151,1));
+      border-radius: 999px;
+      transition: width .25s ease;
+    }
+    .bootMsg {
+      margin-top: 10px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    /* Prevent accidental iOS text zoom */
+    input, textarea, select, button { font-size: 16px; }
+
+    textarea {
+      width:100%;
+      min-height: 120px;
+      border-radius: 16px;
+      border: 1px solid var(--stroke);
+      background: rgba(0,0,0,.04);
+      color: rgba(0,0,0,.90);
+      padding: 12px;
+      font-weight: 700;
+      resize: vertical;
+    }
+  
+    /* Auth gate */
+    #authGate{
+      position: fixed;
+      inset: 0;
+      z-index: 10020;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 18px;
+      background: rgba(0,0,0,.35);
+      backdrop-filter: blur(16px);
+    }
+    #authGate.show{ display:flex; }
+    .authCard{
+      width: min(720px, 100%);
+      border-radius: 26px;
+      border: 1px solid var(--stroke);
+      background: #ffffff;
+      box-shadow: 0 24px 70px rgba(0,0,0,.18);
+      overflow:hidden;
+    }
+    .authLoader{
+      position: fixed;
+      top: calc(12px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10010;
+      display: none;
+      align-items:center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(0,0,0,.88);
+      color: #ffffff;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      box-shadow: 0 16px 44px rgba(0,0,0,.24);
+      pointer-events: none;
+    }
+    .authLoader .dot{
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #34c759;
+      box-shadow: 0 0 0 0 rgba(52,199,89,.4);
+      animation: pulse 1.6s infinite;
+    }
+    .authLoader.show{ display:flex; }
+    .authCard .ah{
+      padding: 16px 16px 12px;
+      font-weight: 1000;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(0,0,0,.06);
+    }
+    .authCard .ab{
+      padding: 16px;
+    }
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      margin-bottom: 10px;
+    }
+    .field label{
+      font-size: 12px;
+      font-weight: 900;
+      color: rgba(0,0,0,.62);
+      text-transform: uppercase;
+      letter-spacing:.06em;
+    }
+    .field input{
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--stroke);
+      background: rgba(0,0,0,.02);
+      font-size: 16px;
+      font-weight: 800;
+      outline: none;
+    }
+    .authRow{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+    .linkBtn{
+      border:none;
+      background: transparent;
+      color: var(--accent);
+      font-weight: 900;
+      cursor:pointer;
+      padding: 0;
+    }
+    body.noscroll{ overflow:hidden; }
+
+  
+    /* Completed orders */
+    .completedItem{ cursor:pointer; }
+    .completedItem:hover{ background: rgba(0,0,0,.05); }
+    .completedMeta{ display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; color: var(--muted); font-size:12px; }
+    .kv{ font-variant-numeric: tabular-nums; }
+
+
+  /* --- Push pill --- */
+  .pillBtn{cursor:pointer;border:none}
+  .pillBtn:active{transform:scale(.98)}
+  .pillBtn:focus{outline:2px solid rgba(255,255,255,.18); outline-offset:2px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,199,89,.35);}70%{box-shadow:0 0 0 10px rgba(52,199,89,0);}100%{box-shadow:0 0 0 0 rgba(52,199,89,0);}}
+
+  /* Top system banners */
+  .topBanner{
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 80;
+    display:none;
+    align-items:center;
+    gap:10px;
+    padding: calc(10px + var(--safe-top)) 14px 12px;
+    background: linear-gradient(180deg, rgba(255, 59, 48, .18), rgba(255, 59, 48, .08));
+    border-bottom: 1px solid rgba(255,59,48,.28);
+    box-shadow: 0 16px 30px rgba(0,0,0,.18);
+  }
+  .topBanner.show{ display:flex; }
+  .topBanner .icon{ font-size: 20px; }
+  .topBanner .body{ flex:1; min-width:0; }
+  .topBanner .title{ font-weight: 900; font-size: 16px; }
+  .topBanner .sub{ font-size: 13px; color: var(--muted); font-weight: 800; }
+  .topBanner .closeBtn{
+    border:none;
+    border-radius: 14px;
+    padding: 10px 12px;
+    background: rgba(0,0,0,.06);
+    font-weight: 900;
+    cursor:pointer;
+  }
+  #topAlertBanner{
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    top: calc(env(safe-area-inset-top, 0px));
+    z-index: 1200;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: rgba(255,255,255,.86);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 24px 50px rgba(0,0,0,.18);
+    border: 1px solid rgba(255,255,255,.6);
+    color: rgba(12,16,26,.92);
+    max-height: 40vh;
+    overflow: auto;
+  }
+  #topAlertBanner .topAlertText{
+    flex: 1;
+    min-width: 0;
+    word-break: break-word;
+    font-weight: 900;
+    letter-spacing: .01em;
+  }
+  #topAlertBanner .topAlertClose{
+    border: none;
+    background: rgba(0,0,0,.06);
+    border-radius: 12px;
+    padding: 8px 10px;
+    font-weight: 900;
+    cursor: pointer;
+    flex: 0 0 auto;
+  }
+  #topAlertSpacer{
+    width: 100%;
+  }
+  .lastAlertBox{
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(0,0,0,.08);
+    background: rgba(255,255,255,.9);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.6);
+    opacity: .88;
+    font-size: 13px;
+    line-height: 1.35;
+    word-break: break-word;
+  }
+  .lastAlertLabel{
+    font-weight: 900;
+    letter-spacing: .01em;
+    color: rgba(12,16,26,.82);
+    margin-bottom: 4px;
+  }
+  .lastAlertText{
+    font-weight: 800;
+    color: rgba(12,16,26,.9);
+    white-space: pre-wrap;
+  }
+  .chunkyList{ content-visibility: auto; contain-intrinsic-size: 800px 2000px; }
+  @media (max-width: 640px){
+    .hideOnMobile{ display:none !important; }
+  }
+  .adminMobileHeader{
+    display:none;
+    flex-direction:column;
+    gap:2px;
+    padding: 4px 2px 0;
+  }
+  .adminMobileHeader .adminMobileTitle{
+    font-weight: 900;
+    font-size: 18px;
+    letter-spacing: -.01em;
+  }
+  .adminMobileHeader .adminMobileSub{
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 800;
+  }
+  .adminMobileStack{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    width:100%;
+  }
+    /* Invio ordini a mobile (admin) */
+    .mobileAssignInfo{
+      display:none;
+      margin: 6px 0 12px;
+      padding: 12px 14px;
+      border: 1px solid rgba(255,255,255,.82);
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,255,255,.82));
+      box-shadow: 0 12px 26px rgba(15,23,42,.14);
+      font-weight: 800;
+      color: rgba(12,16,26,.82);
+    }
+    .adminPanel{
+      border: 1px solid rgba(255,255,255,.78);
+      border-radius: 20px;
+      padding: 16px;
+      background: linear-gradient(165deg, rgba(255,255,255,.96), rgba(247,249,252,.9));
+      box-shadow: 0 16px 36px rgba(15,23,42,.15);
+      margin-top: 0;
+      min-width:0;
+      backdrop-filter: blur(18px);
+    }
+    .adminPanel .panelHead{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:10px;
+      min-width:0;
+      flex-wrap:wrap;
+    }
+    .adminPanel .panelTitle{
+      font-weight: 900;
+      letter-spacing:.02em;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+    .adminPanel .panelSub{
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 800;
+      margin-top:4px;
+      min-width:0;
+    }
+    .adminPanel .statusBadge{
+      border: 1px solid rgba(0,0,0,.12);
+      border-radius: 12px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 900;
+      background: rgba(0,0,0,.04);
+      color: rgba(0,0,0,.76);
+      white-space: nowrap;
+      min-width: 120px;
+      text-align:center;
+    }
+    .adminPanel .statusBadge.live{ color: #0b5d2a; border-color: rgba(52,199,89,.4); background: rgba(52,199,89,.10); }
+    .adminPanel .statusBadge.error{ color: #8a1f1a; border-color: rgba(255,59,48,.4); background: rgba(255,59,48,.14); }
+    .adminList{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+      padding: 6px 0 2px;
+      min-width:0;
+    }
+    .adminSearch{
+      width:100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--stroke);
+      background: #fff;
+      font-weight: 800;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.8);
+    }
+    .mobileSendRow{
+      border: 1px solid rgba(0,0,0,.06);
+      border-radius: 14px;
+      padding: 12px 12px;
+      background: #fff;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      justify-content:space-between;
+      cursor:pointer;
+      transition: transform .12s ease, box-shadow .12s ease, background .12s ease, opacity .12s ease;
+      min-width:0;
+    }
+    .mobileSendRow:hover{ transform: translateY(-1px); box-shadow: 0 10px 20px rgba(0,0,0,.06); }
+    .mobileSendRow:active{ transform: translateY(0); opacity:.9; }
+    .mobileSendRow.selected{
+      border-color: rgba(10,132,255,.35);
+      background: linear-gradient(180deg, rgba(10,132,255,.08), rgba(10,132,255,.03));
+      box-shadow: 0 12px 24px rgba(10,132,255,.12);
+    }
+    .mobileSendRow .info{
+      flex:1;
+      min-width:0;
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+    }
+    .mobileSendRow .info .name{ font-weight: 900; }
+    .mobileSendRow .info .meta{ font-size: 12px; color: var(--muted); font-weight:800; }
+    .mobileSendToggle{
+      position: relative;
+      width: 48px;
+      height: 28px;
+      border-radius: 999px;
+      background: rgba(0,0,0,.12);
+      box-shadow: inset 0 1px 3px rgba(0,0,0,.14);
+      transition: background .18s ease;
+      flex: 0 0 auto;
+    }
+    .mobileSendToggle .knob{
+      position:absolute;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #fff;
+      top:3px; left:3px;
+      box-shadow: 0 2px 6px rgba(0,0,0,.18);
+      transition: transform .2s cubic-bezier(.22,.61,.36,1), background .18s ease;
+    }
+    .mobileSendRow.selected .mobileSendToggle{ background: linear-gradient(90deg, #0a84ff, #34c759); }
+    .mobileSendRow.selected .mobileSendToggle .knob{ transform: translateX(20px); background: #fff; }
+    .saveBadge{
+      border:1px solid rgba(0,0,0,.08);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 900;
+      background: rgba(0,0,0,.02);
+      color: rgba(0,0,0,.78);
+    }
+    .saveBadge.live{ color:#0b5d2a; border-color: rgba(52,199,89,.35); background: rgba(52,199,89,.10); }
+    .saveBadge.error{ color:#8a1f1a; border-color: rgba(255,59,48,.35); background: rgba(255,59,48,.14); }
+    .mobileAssignInfo{
+      display:none;
+      margin: 6px 0 12px;
+      padding: 10px 12px;
+      border: 1px solid rgba(0,0,0,.06);
+      border-radius: 12px;
+      background: rgba(0,0,0,.03);
+      font-weight: 850;
+      color: rgba(0,0,0,.72);
+      font-size: 13px;
+    }
+    .switch{
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 26px;
+    }
+    .switch input{ display:none; }
+    .switch .slider{
+      position:absolute;
+      cursor:pointer;
+      inset:0;
+      background: rgba(0,0,0,.12);
+      border-radius: 999px;
+      transition: .2s;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,.16);
+    }
+    .switch .slider:before{
+      position:absolute;
+      content:"";
+      height:20px;
+      width:20px;
+      left:3px;
+      top:3px;
+      background:white;
+      border-radius: 50%;
+      box-shadow: 0 1px 4px rgba(0,0,0,.18);
+      transition: .2s;
+    }
+    .switch input:checked + .slider{
+      background: linear-gradient(90deg, #0a84ff, #34c759);
+    }
+    .switch input:checked + .slider:before{
+      transform: translateX(20px);
+    }
+    @media (min-width: 1025px){
+      body.adminDeskLayout #mobileSendCard{
+        margin-top: 0;
+        padding: 0;
+        overflow: hidden;
+        min-height: 0;
+        max-height: calc(100vh - 110px);
+        display:flex;
+        flex-direction:column;
+      }
+      body.adminDeskLayout .mobileSendShell{
+        display:flex;
+        flex-direction:column;
+        flex: 1 1 auto;
+        min-height: 0;
+        background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      }
+      body.adminDeskLayout .mobileSendTopbar{
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        flex: 0 0 auto;
+        padding: 16px 18px 14px;
+        border-bottom: 1px solid rgba(0,0,0,.05);
+        background: rgba(255,255,255,.9);
+        backdrop-filter: blur(18px);
+      }
+      body.adminDeskLayout .mobileSendHeader{
+        display:flex;
+        align-items:flex-start;
+        justify-content:space-between;
+        gap:16px;
+        min-width:0;
+        flex-wrap:wrap;
+      }
+      body.adminDeskLayout .mobileSendTitleCol{
+        min-width:0;
+        display:flex;
+        flex-direction:column;
+        gap:6px;
+      }
+      body.adminDeskLayout .mobileStatsLine{
+        display:flex;
+        align-items:center;
+        flex-wrap:wrap;
+        gap:6px;
+        font-size: 13px;
+        color: var(--muted);
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: .01em;
+        cursor: default;
+      }
+      body.adminDeskLayout .mobileStatsLine b{
+        color: rgba(0,0,0,.90);
+        font-weight: 900;
+      }
+      body.adminDeskLayout .mobileStatsLine .statSep{
+        opacity: .6;
+      }
+      body.adminDeskLayout .mobileSendSubline{
+        display:flex;
+        gap:8px;
+        align-items:center;
+        flex-wrap:wrap;
+      }
+      body.adminDeskLayout .mobileSendStatus{
+        display:flex;
+        gap:10px;
+        align-items:flex-start;
+        flex-wrap:wrap;
+        justify-content:flex-end;
+        min-width:0;
+      }
+      body.adminDeskLayout .statusBadge{
+        border-radius: 999px;
+        padding: 7px 12px;
+        border-color: rgba(0,0,0,.08);
+        background: rgba(0,0,0,.03);
+      }
+      body.adminDeskLayout .saveBadge{
+        border-radius: 999px;
+        padding: 7px 12px;
+        background: transparent;
+        border-color: rgba(0,0,0,.06);
+        font-weight: 850;
+      }
+      body.adminDeskLayout .mobileSendToolbar{
+        display:flex;
+        align-items:center;
+        gap:10px;
+        flex-wrap:wrap;
+        margin-top: 12px;
+        padding-top: 6px;
+        border-top: 1px solid rgba(0,0,0,.04);
+      }
+      body.adminDeskLayout .mobileSendToolbar .adminSearch{
+        flex:1 1 320px;
+        min-width: 0;
+      }
+      body.adminDeskLayout .mobileSendToolbarBtns{
+        display:flex;
+        gap:8px;
+        align-items:center;
+        flex: 0 0 auto;
+      }
+      body.adminDeskLayout .btn.actionPrimary,
+      body.adminDeskLayout .btn.actionGhost{
+        border-radius: 12px;
+        min-height: 42px;
+        padding: 12px 16px;
+        font-weight: 900;
+        letter-spacing: .01em;
+        box-shadow: none;
+      }
+      body.adminDeskLayout .btn.actionPrimary{
+        background: #0a84ff;
+        color: #fff;
+        border-color: #0a84ff;
+      }
+      body.adminDeskLayout .btn.actionPrimary:hover{ background: #086fd4; border-color: #086fd4; }
+      body.adminDeskLayout .btn.actionGhost{
+        background: transparent;
+        border-color: rgba(0,0,0,.14);
+      }
+      body.adminDeskLayout .btn.actionGhost:hover{ background: rgba(0,0,0,.04); }
+      body.adminDeskLayout .microActions{
+        display:flex;
+        align-items:center;
+        gap:6px;
+        flex-wrap:wrap;
+        margin-left: auto;
+        color: var(--muted);
+        font-weight: 800;
+        font-size: 13px;
+      }
+      body.adminDeskLayout .microActions .textAction{
+        border:none;
+        background: transparent;
+        padding: 6px 0;
+        color: rgba(0,0,0,.72);
+        font-weight: 850;
+        cursor:pointer;
+      }
+      body.adminDeskLayout .microActions .textAction:hover{ color: rgba(0,0,0,.9); text-decoration: underline; }
+      body.adminDeskLayout .adminList{
+        max-height: none;
+      }
+      body.adminDeskLayout .mobileSendBody{
+        display:flex;
+        flex-direction:column;
+        gap:10px;
+        padding: 12px 18px 16px;
+        flex:1;
+        min-height:0;
+        box-sizing:border-box;
+      }
+      body.adminDeskLayout .mobileSendListPane{
+        display:flex;
+        flex-direction:column;
+        min-width:0;
+        background: transparent;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+        gap:12px;
+        height:100%;
+        min-height: 0;
+      }
+      body.adminDeskLayout .mobileSendListPane .listHead{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        gap:10px;
+        flex-wrap:wrap;
+        padding: 4px 0;
+        border-bottom: 1px solid rgba(0,0,0,.05);
+      }
+      body.adminDeskLayout .mobileSendListPane .listHead .panelSub{
+        margin:0;
+      }
+      body.adminDeskLayout .mobileSendListPane .adminList{
+        flex:1 1 auto;
+        min-height: 0;
+        overflow-y:auto;
+        overscroll-behavior: contain;
+        padding: 2px 0 6px;
+      }
+      body.adminDeskLayout #mobileSendList{
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto !important;
+        overscroll-behavior: contain;
+        border-top: 1px solid rgba(0,0,0,.04);
+        border-bottom: 1px solid rgba(0,0,0,.04);
+      }
+      body.adminDeskLayout .mobileSendRow{
+        border: none;
+        border-radius: 0;
+        padding: 12px 4px;
+        background: transparent;
+        box-shadow: none;
+        position: relative;
+      }
+      body.adminDeskLayout .mobileSendRow + .mobileSendRow{
+        border-top: 1px solid rgba(0,0,0,.06);
+      }
+      body.adminDeskLayout .mobileSendRow:hover{
+        background: rgba(0,0,0,.02);
+        box-shadow: none;
+        transform: none;
+      }
+      body.adminDeskLayout .mobileSendRow:active{
+        transform: translateY(0);
+        opacity: .95;
+      }
+      body.adminDeskLayout .mobileSendRow.selected{
+        background: linear-gradient(180deg, rgba(10,132,255,.08), rgba(10,132,255,.03));
+        border-top-color: rgba(10,132,255,.18);
+        border-bottom: 1px solid rgba(10,132,255,.14);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.7);
+      }
+      body.adminDeskLayout .mobileSendRow .info .name{
+        font-weight: 900;
+        letter-spacing: -.01em;
+      }
+      body.adminDeskLayout .mobileSendRow .info .meta{
+        color: rgba(0,0,0,.55);
+      }
+      body.adminDeskLayout .mobileSendToggle{
+        box-shadow: inset 0 1px 2px rgba(0,0,0,.12);
+      }
+      body.adminDeskLayout .mobileSendListPane .panelSub{
+        color: rgba(0,0,0,.6);
+        font-weight: 850;
+      }
+    }
+
+    /* Desktop: garantisce scroll lista invio ordini mobile */
+    @media (min-width: 1025px){
+      body.adminDeskLayout #mobileSendCard{
+        display:flex;
+        flex-direction:column;
+        min-height:0;
+        max-height: calc(100vh - 120px);
+      }
+
+      body.adminDeskLayout #mobileSendCard .mobileSendBody,
+      body.adminDeskLayout #mobileSendCard .panelBody,
+      body.adminDeskLayout #mobileSendCard .cardBody{
+        min-height:0;
+        flex: 1 1 auto;
+        display:flex;
+        flex-direction:column;
+      }
+
+      body.adminDeskLayout #mobileSendList{
+        flex: 1 1 auto;
+        min-height:0;
+        overflow-y:auto !important;
+        overflow-x:hidden !important;
+        overscroll-behavior:contain;
+        -webkit-overflow-scrolling:touch;
+      }
+    }
+
+    /* ADMIN DESKTOP KIOSK */
+    body.kioskAdmin::before{
+      background: radial-gradient(1400px 1200px at 50% -10%, rgba(46,123,255,.08), rgba(46,123,255,0) 52%), linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+    }
+    body.kioskAdmin .wrap{
+      max-width: 1820px;
+      width: min(96vw, 1820px);
+      padding: calc(12px + var(--safe-top) + var(--banner-offset)) 22px calc(28px + var(--safe-bot));
+    }
+    @media (min-aspect-ratio: 16/9){
+      body.kioskAdmin .wrap{
+        max-width: 1880px;
+        padding-left: 26px;
+        padding-right: 26px;
+      }
+    }
+    body.kioskAdmin .headerRow{
+      padding: calc(8px + var(--safe-top) * 0.25) 0 12px;
+      margin-bottom: 10px;
+      min-height: 68px;
+      gap: 16px;
+    }
+    body.kioskAdmin .brand{ gap: 14px; }
+    body.kioskAdmin .brandLogo{ width: 76px; height: 76px; transform: translateY(-2px); }
+    body.kioskAdmin .title{ font-size: 44px; line-height: .9; }
+    body.kioskAdmin .subtitle{ max-width: 780px; line-height: 1.3; }
+    body.kioskAdmin .statusRow{ gap: 10px; padding: 0; }
+    body.kioskAdmin .pill{ padding: 6px 10px; }
+    body.kioskAdmin .iconBtn{ box-shadow: 0 10px 24px rgba(0,0,0,.08); }
+    body.kioskAdmin .grid{
+      grid-template-columns: minmax(420px, 540px) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (min-width: 1600px){
+      body.kioskAdmin .grid{
+        grid-template-columns: minmax(460px, 640px) minmax(0, 1fr);
+      }
+    }
+    body.kioskAdmin .grid > *{ min-width: 0; }
+    body.kioskAdmin #opsCard{ min-height: 620px; }
+    body.kioskAdmin .card{
+      border-radius: 20px;
+      box-shadow: 0 14px 34px rgba(0,0,0,.10);
+    }
+    body.kioskAdmin .card .hd{
+      padding: 16px 16px 12px;
+    }
+    body.kioskAdmin .card .bd{ padding: 16px; }
+    body.kioskAdmin .primaryBtn{ padding: 20px 20px; }
+    body.kioskAdmin .kv{ font-variant-numeric: tabular-nums; }
+    body.kioskAdmin .k{ padding: 12px 14px; }
+    body.kioskAdmin .k .t{ color: rgba(0,0,0,.58); }
+    body.kioskAdmin .k .v{ font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+    body.kioskAdmin .badge,
+    body.kioskAdmin .pill{ font-variant-numeric: tabular-nums; }
+    body.kioskAdmin .list{ gap: 10px; }
+    body.kioskAdmin .item{
+      padding: 12px 14px;
+      border-color: rgba(0,0,0,.08);
+      box-shadow: 0 6px 16px rgba(0,0,0,.08);
+    }
+    body.kioskAdmin .item .top{ align-items: center; }
+    body.kioskAdmin .completedMeta{ gap: 10px; row-gap: 4px; }
+    body.kioskAdmin #completedCard,
+    body.kioskAdmin #statsProdCard{
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    body.kioskAdmin #completedCard .bd,
+    body.kioskAdmin #statsProdCard .bd{
+      max-height: none;
+      overflow: visible;
+    }
+    body.kioskAdmin #completedCard .hd,
+    body.kioskAdmin #statsProdCard .hd{
+      position: sticky;
+      top: 0;
+      background: inherit;
+      z-index: 2;
+    }
+    body.kioskAdmin #completedList,
+    body.kioskAdmin #statsList{ min-width: 0; }
+    body.kioskAdmin .row2{ gap: 12px; }
+    @media (min-aspect-ratio: 16/9){
+      body.kioskAdmin .headerRow{ margin-bottom: 8px; }
+      body.kioskAdmin .grid{ gap: 18px; }
+      body.kioskAdmin #completedCard .bd,
+      body.kioskAdmin #statsProdCard .bd{ max-height: clamp(360px, 52vh, 620px); }
+    }
+
+    /* Desktop v2: layout + scroll containment */
+    @media (min-width: 1025px){
+      body.desktopV2 .wrap{
+        width: 100%;
+        max-width: 1920px;
+        margin: 0 auto;
+        padding: calc(14px + var(--safe-top) + var(--banner-offset)) 18px calc(26px + var(--safe-bot));
+        box-sizing: border-box;
+      }
+
+      body.desktopV2 #mobileSendCard,
+      body.desktopV2 #warehouseCard,
+      body.desktopV2 #completedCard{
+        display:flex;
+        flex-direction:column;
+        min-height:0;
+      }
+
+      body.desktopV2 #mobileSendCard .mobileSendBody,
+      body.desktopV2 #mobileSendCard .mobileSendListPane,
+      body.desktopV2 #warehouseCard .bd,
+      body.desktopV2 #completedCard .bd{
+        display:flex;
+        flex-direction:column;
+        flex: 1 1 auto;
+        min-height:0;
+      }
+
+      body.desktopV2 #mobileSendList,
+      body.desktopV2 #warehouseBody,
+      body.desktopV2 #completedBody{
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+      }
+    }
+
+
+    /* ===== DESKTOP polish (non tocca mobile) ===== */
+    @media (min-width: 1025px){
+      /* Desktop più equilibrato (stile iPad a 2 colonne) */
+      body.desktopV2 .desktopShell{
+        grid-template-columns: minmax(560px, 1.05fr) minmax(460px, 0.95fr);
+        gap: 14px;
+      }
+
+      /* Admin: rimuove la card di riepilogo (lascia spazio a Invio ordini) */
+      body.adminDeskLayout #desktopSummaryCard{
+        display:none !important;
+      }
+
+      /* Admin: "Invio ordini a mobile" con altezza corretta e scroll interno affidabile */
+      body.adminDeskLayout #mobileSendCard{
+        max-height: calc(100vh - var(--hdrH, 76px) - 18px) !important;
+      }
+
+      /* Statistiche: piccole e in secondo piano */
+    body.adminDeskLayout #statsProdCard.miniCard{
+      opacity: 0.90;
+    }
+    body.adminDeskLayout #statsProdCard.miniCard .hd{ padding: 10px 12px; }
+    body.adminDeskLayout #statsProdCard.miniCard .bd{ padding: 10px 12px; }
+    body.adminDeskLayout #statsProdCard.miniCard h2{ font-size: 16px; }
+    body.adminDeskLayout #statsProdCard.miniCard .bd > .muted:first-child{ display:none; }
+    body.adminDeskLayout #statsProdCard.miniCard #statsBody{ max-height: 200px !important; }
+
+    /* Operator leaderboard */
+    #operatorLeaderboard{ margin: 0 0 14px 0; }
+    .opLbCard{
+      border: 1px solid var(--stroke);
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255,255,255,.82), rgba(255,255,255,.94));
+      padding: 12px;
+      box-shadow: 0 10px 24px rgba(0,0,0,.04);
+    }
+    .opLbHead{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .opLbTitle{ font-weight:900; font-size:15px; }
+    .opLbMeta{ color: var(--muted); font-weight:800; font-size: 12px; }
+    .opLbToggles{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:flex-end;
+    }
+    .opLbToggleBtn{
+      border: 1px solid var(--stroke);
+      background: rgba(0,0,0,.02);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 12px;
+      color: var(--muted);
+      cursor:pointer;
+      transition: all .14s ease;
+    }
+    .opLbToggleBtn.active{
+      color: #0a84ff;
+      background: rgba(10,132,255,.12);
+      border-color: rgba(10,132,255,.28);
+      box-shadow: 0 8px 20px rgba(10,132,255,.12);
+    }
+    .opLbToggleBtn:focus-visible{
+      outline: 2px solid rgba(10,132,255,.32);
+      outline-offset: 2px;
+    }
+    .opLbList{
+      margin-top: 10px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+    .opLbRow{
+      display:grid;
+      grid-template-columns: auto 1fr auto auto;
+      gap: 10px;
+      align-items:center;
+      padding: 10px 12px;
+      border: 1px solid var(--stroke);
+      border-radius: 14px;
+      background: var(--card2);
+      box-shadow: 0 8px 20px rgba(0,0,0,.06);
+    }
+    .opLbRank{
+      min-width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(0,0,0,.04);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight: 900;
+      color: var(--text);
+    }
+    .opLbName{ font-weight: 900; font-size: 14px; }
+    .opLbSub{ color: var(--muted); font-size: 12px; font-weight: 800; }
+    .opLbMetrics{
+      display:flex;
+      align-items:center;
+      gap: 12px;
+      justify-content:flex-end;
+      flex-wrap: wrap;
+    }
+    .opLbMetric{
+      display:flex;
+      flex-direction:column;
+      align-items:flex-end;
+      gap:2px;
+      font-weight: 900;
+    }
+    .opLbMetric .lbl{ color: var(--muted); font-size: 12px; font-weight: 800; }
+    .opLbMetric .val{ font-variant-numeric: tabular-nums; font-size: 15px; }
+    .opLbRow.top1{ border-color: rgba(52,199,89,.26); background: linear-gradient(180deg, rgba(52,199,89,.12), rgba(52,199,89,.08)); }
+    .opLbRow.top2{ border-color: rgba(10,132,255,.22); }
+    .opLbRow.top3{ border-color: rgba(255,159,10,.22); }
+    .opLbEmpty{
+      padding: 8px;
+      color: var(--muted);
+      font-weight: 800;
+    }
+    @media (max-width: 800px){
+      .opLbRow{
+        grid-template-columns: auto 1fr;
+        grid-template-areas:
+          "rank name"
+          "metrics metrics";
+      }
+      .opLbRank{ grid-area: rank; }
+      .opLbName{ grid-area: name; }
+      .opLbSub{ grid-column: 2 / -1; }
+      .opLbMetrics{
+        grid-area: metrics;
+        justify-content:flex-start;
+        gap: 16px;
+        padding-left: 4px;
+      }
+      .opLbMetric{ align-items:flex-start; }
+      .opLbMetric .val{ font-size: 14px; }
+    }
+    @media (max-width: 520px){
+      .opLbRow{
+        padding: 10px;
+        border-radius: 12px;
+      }
+      .opLbCard{ padding: 10px; }
+      .opLbToggleBtn{ padding: 7px 10px; }
+      .opLbMetrics{ gap: 12px; }
+    }
+    }
+
+
+    /* ===============================
+       PATCH v2 (Desktop scroll + iPad header + Magazzino layout)
+       - Desktop: scroll interno affidabile su "Invio ordini a mobile"
+       - iPad: header meno "schiacciato"
+       - Magazzino: solo panoramica in-card, dettagli via modale
+       =============================== */
+
+    @media (min-width: 1025px){
+      /* Forza un'altezza definita al pannello, così la lista interna può scrollare */
+      body.adminDeskLayout #mobileSendCard{
+        height: calc(100vh - var(--hdrH, 74px) - 18px) !important;
+        max-height: none !important;
+      }
+      body.adminDeskLayout #mobileSendCard .mobileSendShell{
+        height: 100%;
+        min-height: 0;
+        display:flex;
+        flex-direction:column;
+      }
+      body.adminDeskLayout #mobileSendCard .mobileSendTopbar{ flex: 0 0 auto; }
+      body.adminDeskLayout #mobileSendCard .mobileSendBody{
+        flex: 1 1 auto;
+        min-height: 0;
+      }
+      body.adminDeskLayout #mobileSendCard .mobileSendListPane{
+        flex: 1 1 auto;
+        min-height: 0;
+      }
+      body.adminDeskLayout #mobileSendList{
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-gutter: stable;
+      }
+
+      /* Magazzino: impaginazione più pulita (in-card overview) */
+      #warehouseCard .magSimple{
+        display:flex;
+        flex-direction:column;
+        gap:10px;
+      }
+      #warehouseCard .whCritRow{
+        display:flex;
+        flex-wrap:wrap;
+        gap:8px;
+        margin: 2px 0 2px;
+      }
+      #warehouseCard .whKpiRow{
+        display:grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap:10px;
+        margin: 4px 0 4px;
+      }
+      #warehouseCard .whKpi{ min-width:0; }
+      #warehouseCard .whActions{
+        margin-top: 8px;
+      }
+    }
+
+    /* iPad/tablet: header più arioso (senza cambiare struttura) */
+    @media (min-width: 768px) and (max-width: 1024px){
+      header.headerRow{
+        min-height: 76px;
+        align-items:center;
+      }
+      .brandLogo{
+        width: 64px;
+        height: 64px;
+        transform: none;
+      }
+      .title{
+        line-height: 1.05;
+      }
+      .subtitle{
+        line-height: 1.25;
+      }
+    }
+
+
+/* ===============================
+   PATCH v5 (Desktop): FIX sovrapposizioni + contenimento righe Statistiche
+   - Ripristina colonne: mainCol a sinistra, sideCol a destra (annulla patch precedenti)
+   - Elimina overflow "visible" e sticky aggressivi che fanno coprire le card
+   - Forza scroll interno dentro Ordini conclusi e Statistiche (niente righe che escono)
+   (Solo UI/CSS — NON tocca logiche Google/Firebase)
+   =============================== */
+
+@media (min-width: 900px){
+  /* Ripristino struttura: 2 colonne con i due wrapper (no display:contents) */
+  .desktopShell{ display:grid !important; }
+  .desktopShell > .mainCol{ display:flex !important; grid-column:1 !important; grid-row:auto !important; }
+  .desktopShell > .sideCol{ display:flex !important; grid-column:2 !important; grid-row:auto !important; }
+
+  /* Annulla eventuali posizionamenti forzati su singole card */
+  #opsCard, #completedCard, #warehouseCard, #statsProdCard{
+    grid-column: auto !important;
+    grid-row: auto !important;
+  }
+
+  /* Evita che una card "sbordi" sopra l'altra */
+  #completedCard, #statsProdCard{
+    position: relative !important;
+    z-index: 0 !important;
+    isolation: isolate;
+    overflow: hidden !important;
+    max-width: 100% !important;
+  }
+
+  /* Header NON deve coprire altre card (sticky solo dentro la card, z-index basso) */
+  #completedCard .hd,
+  #statsProdCard .hd{
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 1 !important;
+    background: inherit !important;
+  }
+
+  /* IMPORTANTISSIMO: niente overflow visible nei body (causa righe che escono e overlay) */
+  #completedCard .bd,
+  #statsProdCard .bd{
+    overflow: hidden !important;
+    max-height: none !important;
+    min-height: 0 !important;
+  }
+
+  /* Scroll interno: contiene le liste e impedisce che escano dal riquadro */
+  #completedBody,
+  #statsBody{
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    max-height: clamp(320px, 46vh, 620px) !important;
+    min-height: 0 !important;
+  }
+
+  /* Contenimento orizzontale: nessun elemento può "allargare" la card */
+  #operatorLeaderboard,
+  #statsList,
+  #completedList{
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+  #statsList .item,
+  #completedList .item{
+    max-width: 100% !important;
+    overflow: hidden;
+  }
+  #statsList .item *,
+  #completedList .item *{
+    min-width: 0 !important;
+  }
+}
+
+/* Override esplicito per modalità kioskAdmin (nel file c'è overflow: visible) */
+@media (min-width: 900px){
+  body.kioskAdmin #completedCard .bd,
+  body.kioskAdmin #statsProdCard .bd{
+    overflow: hidden !important;
+    max-height: none !important;
+  }
+  body.kioskAdmin #completedCard .hd,
+  body.kioskAdmin #statsProdCard .hd{
+    z-index: 1 !important;
+  }
+}
+
+
+/* ===============================
+   PATCH v6 (Desktop): Gestione magazzino NON deve uscire dalla card
+   - Rimuove overflow: visible che fa "sbordare" le righe
+   - Forza scroll interno nel body del magazzino
+   (Solo UI/CSS — NON tocca logiche Google/Firebase)
+   =============================== */
+@media (min-width: 900px){
+  #warehouseCard{
+    overflow: hidden !important;
+    position: relative;
+    z-index: 0;
+    display:flex;
+    flex-direction:column;
+    min-height:0;
+    isolation: isolate;
+  }
+  #warehouseCard .bd{
+    overflow: hidden !important;
+    display:flex;
+    flex-direction:column;
+    flex: 1 1 auto;
+    min-height:0;
+    padding-bottom: 14px !important;
+  }
+  #warehouseBody{
+    flex: 1 1 auto;
+    min-height:0 !important;
+    max-height: clamp(300px, 48vh, 720px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Difesa extra: niente stringhe che allargano/sfondano */
+  #warehouseBody, #warehouseBody *{
+    max-width: 100%;
+    min-width: 0;
+  }
+  #warehouseBody{
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Override esplicito per modalità kioskAdmin/desktopV2 (nel file esiste overflow: visible) */
+@media (min-width: 900px){
+  body.kioskAdmin #warehouseCard,
+  body.desktopV2 #warehouseCard{
+    overflow: hidden !important;
+  }
+  body.kioskAdmin #warehouseCard .bd,
+  body.desktopV2 #warehouseCard .bd{
+    overflow: hidden !important;
+  }
+  body.kioskAdmin #warehouseBody,
+  body.desktopV2 #warehouseBody{
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+}
+
+
+
+/* PATCH: Operatività più compatto su desktop (solo UI/CSS) */
+@media (min-width: 1025px){
+  /* stop alla min-height gigante */
+  #opsCard{
+    min-height: auto !important;
+  }
+
+  /* card più bassa + scroll interno se il contenuto è tanto */
+  #opsCard .bd{
+    max-height: clamp(260px, 34vh, 460px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+
+    /* un filo più “tight” */
+    padding: 4px 16px 14px !important;
+    gap: 10px !important;
+  }
+
+  #opsCard .hd{
+    padding: 14px 16px 10px !important;
+  }
+
+  /* mini-compact dei riquadrini interni (opzionale ma aiuta tanto) */
+  #opsCard .kv{ gap: 8px !important; }
+  #opsCard .k{
+    padding: 8px 10px !important;
+    border-radius: 14px !important;
+  }
+  #opsCard .k .v{ font-size: 16px !important; }
+
+  /* bottone un pelo più compatto */
+  #opsCard .primaryBtn{
+    padding: 12px 14px !important;
+    font-size: 14px !important;
+  }
+}
+
+
+/* ===============================
+   PATCH v9 (Desktop ≥1024): layout "iPad" 4:3 SENZA riquadro/frame visibile
+   - Header resta fuori (riga 1)
+   - Contenuti (desktopShell) centrati e vincolati a 4:3 (riga 2)
+   - Scroll interno nel layout 4:3, niente scroll pagina
+   - Nessun bordo/ombra: non si vede alcun riquadro contenitore
+   (Solo CSS/layout — NON tocca logiche Google/Firebase)
+   =============================== */
+@media (min-width: 1024px){
+  html, body{
+    height:100%;
+    overflow:hidden; /* niente scroll pagina */
+  }
+
+  /* la wrap deve poter occupare tutto lo schermo e fare grid header + contenuti */
+  .wrap{
+    max-width: none !important;
+    width: 100% !important;
+    height: 100dvh; /* usa altezza reale viewport */
+    display: grid !important;
+    grid-template-rows: auto 1fr;
+    align-content: stretch;
+  }
+
+  /* header nella prima riga */
+  .wrap > header.headerRow{
+    grid-row: 1;
+  }
+
+  /* contenuti nella seconda riga: centrati e in 4:3 */
+  .wrap > .desktopShell{
+    grid-row: 2;
+    place-self: center;
+
+    /* 4:3 senza "cornice" visibile */
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+
+    /* vincolo 4:3: altezza = min(spazio disponibile, vincolo imposto dalla larghezza viewport) */
+    height: min(100%, calc((100vw - 56px) * 3 / 4)) !important;
+    aspect-ratio: 4 / 3;
+    width: auto !important;
+
+    /* scroll interno del layout 4:3 */
+    overflow: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+
+    /* un filo di respiro interno, senza sembrare un "riquadro" */
+    padding: 14px !important;
+    box-sizing: border-box;
+  }
+
+  /* evita che i contenuti forzino overflow orizzontale */
+  .wrap > .desktopShell,
+  .wrap > .desktopShell *{
+    min-width: 0;
+  }
+  .wrap > .desktopShell{
+    overflow-x: hidden !important;
+  }
+
+  /* il grid interno deve partire dall’alto (non centrato) */
+  .wrap > .desktopShell{
+    align-content: start;
+  }
+}
+
+
+
+/* ===============================
+   PATCH v10 (Desktop ≥1024): iPad-look 4:3 PIÙ LARGO + header corretto + testi non tagliati
+   - NESSUN "riquadro gigante" visibile
+   - Header sempre visibile (fuori dallo scroll)
+   - Scroll interno SOLO sul contenuto
+   - Area contenuti centrata e limitata in larghezza con logica 4:3 (più respiro)
+   - Fix wrap testi (evita tagli duri)
+   (Solo CSS/layout — NON tocca logiche Google/Firebase)
+   =============================== */
+@media (min-width: 1024px){
+  html, body{
+    height:100%;
+    overflow:hidden; /* niente scroll pagina */
+  }
+
+  /* reset padding che riduceva troppo lo spazio utile */
+  .wrap{
+    box-sizing: border-box;
+    width: 100% !important;
+    max-width: none !important;
+    height: 100dvh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    display: grid !important;
+    grid-template-rows: auto 1fr;
+    align-content: stretch;
+  }
+
+  /* Header: resta sopra, non scrolla via */
+  header.headerRow{
+    margin: 0 !important;
+    padding: calc(10px + var(--safe-top)) 18px 12px !important;
+    min-height: var(--hdrH);
+  }
+
+  /* Contenuti: SCROLL interno + centrati con vincolo “iPad-like” */
+  .wrap > .desktopShell{
+    grid-row: 2;
+    height: 100% !important;
+    overflow: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+
+    /* niente cornice visibile */
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+
+    /* più largo (prima era troppo stretto per via dei padding + calcolo) */
+    padding: 14px 18px 22px !important;
+    box-sizing: border-box;
+
+    /* vincolo 4:3 basato sull’altezza realmente disponibile, con margine “respira” */
+    max-width: min(
+      98vw,
+      calc((100dvh - var(--hdrH) - 24px) * 4 / 3),
+      1520px
+    ) !important;
+
+    width: 100% !important;
+    justify-self: center;
+    align-self: stretch;
+  }
+
+  /* anti-sfondo orizzontale */
+  .wrap > .desktopShell,
+  .wrap > .desktopShell *{
+    min-width: 0;
+    max-width: 100%;
+  }
+  .wrap > .desktopShell{
+    overflow-x: hidden !important;
+  }
+
+  /* Fix testi tagliati dentro i riquadri (wrap aggressivo dove serve) */
+  .wrap > .desktopShell .card,
+  .wrap > .desktopShell .k,
+  .wrap > .desktopShell .item{
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  /* Se qualche elemento era forzato in nowrap: rendilo wrappabile */
+  .wrap > .desktopShell .item,
+  .wrap > .desktopShell .k,
+  .wrap > .desktopShell .row,
+  .wrap > .desktopShell .kv{
+    white-space: normal;
+  }
+
+  /* Evita clip “totale” quando un contenitore ha overflow hidden */
+  .wrap > .desktopShell .card .bd{
+    min-height: 0;
+  }
+}
+
+
+
+
+/* ===============================
+   PATCH v11 (Desktop ≥1024): iPad-look più largo + fix header + niente testo "tagliato"
+   - Allarga il layout (3:2 feel) pur restando “non ultrawide”
+   - Disattiva sticky dentro card (evita overlay)
+   - Rimuove max-height basati su 100vh che in modalità scroll interno tagliano i contenuti
+   (Solo CSS/layout — NON tocca logiche Google/Firebase)
+   =============================== */
+@media (min-width: 1024px){
+  /* più largo rispetto al 4:3 puro (troppo stretto su 16:9) */
+  .wrap > .desktopShell{
+    max-width: min(
+      98vw,
+      calc((100dvh - var(--hdrH) - 24px) * 3 / 2),
+      1700px
+    ) !important;
+  }
+
+  /* griglia più comoda in questa modalità */
+  .desktopShell{
+    grid-template-columns: minmax(560px, 1.05fr) minmax(0, .95fr) !important;
+    gap: 18px !important;
+    align-items: start !important;
+  }
+
+  /* kioskAdmin aveva regole aggressive sui .grid */
+  body.kioskAdmin .desktopShell{
+    grid-template-columns: minmax(560px, 1.05fr) minmax(0, .95fr) !important;
+  }
+
+  /* niente sticky nelle card: zero overlay fra riquadri */
+  #completedCard .hd,
+  #statsProdCard .hd,
+  #warehouseCard .hd{
+    position: static !important;
+    top: auto !important;
+    z-index: auto !important;
+  }
+
+  /* elimina tagli dovuti a max-height "viewport-based" quando lo scroll è nel contenuto */
+  #completedBody,
+  #statsBody,
+  #warehouseBody{
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  /* magazzino: mai overflow "visible" che sborda sulla pagina */
+  #warehouseCard,
+  #warehouseCard .bd{
+    overflow: hidden !important;
+  }
+}
+
+
+
+
+/* ===============================
+   PATCH v12 (Desktop ≥1024): layout 3:2 allineato + scroll attivo anche ai bordi pagina + header allineato
+   - NIENTE cornici/riquadri contenitore visibili
+   - Scroll su .wrap (full width) così lo wheel funziona anche su margini/estremità
+   - Header sticky e largo quanto il layout 3:2 (allineato ai riquadri)
+   - Contenimento card: niente "sbordo" dei contenuti
+   (Solo CSS/layout — NON tocca logiche Google/Firebase)
+   =============================== */
+@media (min-width: 1024px){
+  html, body{
+    height:100%;
+    overflow:hidden; /* niente scroll pagina */
+  }
+
+  :root{
+    /* Larghezza target “3:2” basata sull’altezza disponibile (viewport - header), ma senza strozzare */
+    --deskW32: min(
+      99vw,
+      clamp(1240px, calc((100dvh - var(--hdrH) - 16px) * 3 / 2), 1920px)
+    );
+  }
+
+  /* Scroll full-width: così puoi scrollare anche ai bordi/estremità */
+  .wrap{
+    width: 100% !important;
+    max-width: none !important;
+    height: 100dvh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch;
+
+    /* annulla layout a griglia "header + contenuti" precedente che poteva tagliare */
+    display: block !important;
+  }
+
+  /* Header allineato al layout 3:2 (non “a tutta pagina”) */
+  header.headerRow{
+    width: min(100%, var(--deskW32)) !important;
+    margin: 0 auto 14px !important;
+    padding: calc(10px + var(--safe-top)) 18px 12px !important;
+
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 80 !important;
+
+    /* fondo leggero per leggibilità quando scrolli */
+    background: rgba(233,236,243,.78) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(12,22,52,.08);
+  }
+
+  /* Contenuti: stessi bordi del header, nessuna “cornice” visibile */
+  .wrap > .desktopShell{
+    width: min(100%, var(--deskW32)) !important;
+    max-width: none !important;
+    margin: 0 auto !important;
+
+    padding: 0 18px calc(22px + var(--safe-bot)) !important;
+
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+
+    overflow: visible !important; /* scroll è sulla wrap */
+  }
+
+  /* Griglia desktop comoda dentro 3:2 */
+  .desktopShell{
+    grid-template-columns: minmax(600px, 1.05fr) minmax(0, .95fr) !important;
+    gap: 18px !important;
+    align-items: start !important;
+  }
+
+  /* ========== Contenimento: niente riquadri che "escono" e si scontrano ========== */
+  #completedCard, #statsProdCard, #warehouseCard, #opsCard{
+    overflow: hidden !important;
+    position: relative;
+    z-index: 0;
+    isolation: isolate;
+  }
+  #completedCard .bd, #statsProdCard .bd, #warehouseCard .bd, #opsCard .bd{
+    overflow: hidden !important;
+    min-height: 0 !important;
+  }
+
+  /* Scroll interno SOLO dove serve (liste lunghe) */
+  #completedBody{
+    max-height: clamp(320px, 46vh, 620px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  #statsBody{
+    max-height: clamp(240px, 34vh, 520px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  #warehouseBody{
+    max-height: clamp(300px, 48vh, 720px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* testi: mai taglio “brutale” */
+  .desktopShell .card,
+  .desktopShell .k,
+  .desktopShell .item{
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
+
+
+
+/* ===============================
+   PATCH v13 (Desktop): header sticky + tipografia compatta + magazzino più lungo + bottoni più piccoli
+   - Solo CSS/layout (NON tocca logiche Google/Firebase)
+   =============================== */
+@media (min-width: 1024px){
+
+  /* Header: resta sempre su mentre scrolli (.wrap è lo scroll container) */
+  header.headerRow{
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 120 !important;
+  }
+
+  /* Tipografia più compatta dentro TUTTI i riquadri desktop */
+  .desktopShell{
+    font-size: 13px !important;
+  }
+  .desktopShell .card .hd h2{
+    font-size: 12px !important;
+    letter-spacing: .02em !important;
+  }
+  .desktopShell .muted{ font-size: 12px !important; }
+  .desktopShell .badge{ font-size: 12px !important; }
+  .desktopShell .pill{ font-size: 12px !important; }
+
+  /* Righe/list item più "tight" */
+  .desktopShell .item{
+    padding: 10px !important;
+    border-radius: 14px !important;
+  }
+
+  /* KPI tiles (dove presenti) */
+  .desktopShell .k{
+    padding: 8px 10px !important;
+    border-radius: 14px !important;
+  }
+  .desktopShell .k .v{
+    font-size: 15px !important;
+  }
+  .desktopShell .k .l{
+    font-size: 11px !important;
+  }
+
+  /* Bottoni più piccoli (senza toccare mobile) */
+  .desktopShell .btn,
+  .desktopShell .primaryBtn{
+    padding: 10px 12px !important;
+    font-size: 13px !important;
+    border-radius: 14px !important;
+  }
+  .desktopShell .btn.ghost{
+    padding: 9px 12px !important;
+  }
+
+  /* Gestione Magazzino: più lungo (più righe visibili prima dello scroll) */
+  #warehouseBody{
+    max-height: clamp(460px, 62vh, 920px) !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+  }
+
+  /* Invio ordini a mobile (pannello admin): su desktop riduci righe/testi/bottoni */
+  #mobileSendCard .mobileSendRow{
+    padding: 8px 10px !important;
+    border-radius: 12px !important;
+    gap: 8px !important;
+  }
+  #mobileSendCard .panelTitle{
+    font-size: 12px !important;
+  }
+  #mobileSendCard .mobileSendTopbar{
+    gap: 8px !important;
+  }
+  #mobileSendCard input,
+  #mobileSendCard select{
+    font-size: 13px !important;
+    padding: 9px 10px !important;
+    border-radius: 12px !important;
+  }
+  #mobileSendCard button{
+    font-size: 13px !important;
+    padding: 9px 11px !important;
+    border-radius: 12px !important;
+  }
+}
+
+
+/* ===============================
+   PATCH v14 (Desktop ≥1024): header sticky con titolo che scompare su scroll + magazzino compatto e più visibile
+   - Header resta sticky, ma il blocco titolo (Hub Linea Polveri) collassa quando scrolli
+   - Gestione magazzino: filtri/controlli molto più compatti e overview più denso
+   - Obiettivo: vedere almeno 5-6 righe senza scrollare immediatamente
+   (Solo UI/CSS — NON tocca logiche Google/Firebase)
+   =============================== */
+@media (min-width: 1024px){
+  /* ===== header: visibile a top, scompare COMPLETAMENTE su scroll (niente titolo, niente logo) ===== */
+  header.headerRow{
+    margin-bottom: 0 !important; /* niente "riga" / spazio tra header e riquadri */
+  }
+
+  html.deskScrolled header.headerRow{
+    display: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+  }
+
+  /* quando l'header sparisce, riduci il padding-top della pagina (niente spazio vuoto) */
+  html.deskScrolled .wrap{
+    padding-top: calc(10px + var(--safe-top) + var(--banner-offset)) !important;
+  }
+
+  /* ===== Gestione magazzino: più spazio utile ===== */
+  #warehouseCard .hd{
+    padding: 12px 14px 10px !important;
+  }
+  #warehouseCard .bd{
+    padding: 12px 14px 14px !important;
+    overflow: hidden !important; /* niente sbordi */
+  }
+
+  /* Filtro: da “modulo grande” → barra compatta */
+  #warehouseCard .magFilterBar{
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto !important;
+    gap: 8px !important;
+    align-items: end !important;
+    margin: 0 0 8px !important;
+  }
+  #warehouseCard .magFilterField{
+    gap: 4px !important;
+    min-width: 0 !important;
+    flex: initial !important;
+  }
+  #warehouseCard .magFilterLabel{
+    font-size: 10px !important;
+    line-height: 1 !important;
+    opacity: .78 !important;
+    letter-spacing: .02em;
+  }
+  #warehouseCard .magFilterInput{
+    padding: 8px 10px !important;
+    border-radius: 10px !important;
+    font-size: 12px !important;
+    font-weight: 850 !important;
+    height: 34px !important;
+  }
+  #warehouseCard .magFilterActions{
+    justify-content: flex-end !important;
+    gap: 8px !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+  }
+  #warehouseCard .magResultBadge{
+    font-size: 11px !important;
+    padding: 6px 8px !important;
+    border-radius: 10px !important;
+    white-space: nowrap !important;
+  }
+  #warehouseCard #magFiltersReset.btn{
+    padding: 8px 10px !important;
+    font-size: 12px !important;
+    border-radius: 12px !important;
+    min-height: 34px !important;
+  }
+
+  /* Chips filtri: più sottili */
+  #warehouseCard .magFilterChips{ gap: 6px !important; margin: 2px 0 8px !important; }
+  #warehouseCard .magChip{
+    padding: 6px 8px !important;
+    border-radius: 12px !important;
+    font-size: 11px !important;
+  }
+
+  /* KPI e alert: più compatti */
+  #warehouseCard .whKpiRow{ gap: 6px !important; margin: 2px 0 6px !important; }
+  #warehouseCard .whKpi{
+    padding: 6px 8px !important;
+    border-radius: 12px !important;
+    font-size: 11px !important;
+  }
+  #warehouseCard .whCritRow{ margin: 6px 0 8px !important; }
+
+  /* Overview righe: più dense + meno shadow (si vedono più righe) */
+  #warehouseCard .whOverview.rowsScroll{
+    max-height: clamp(420px, 60vh, 760px) !important; /* target 5-6 righe subito */
+    padding-right: 2px !important;
+  }
+  #warehouseCard .whOverviewRow{
+    padding: 7px 10px !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 16px rgba(0,0,0,.04) !important;
+  }
+  #warehouseCard .whOverviewName{ font-size: 13px !important; }
+  #warehouseCard .whOverviewSub{ font-size: 11px !important; }
+  #warehouseCard .whOverviewVal{ font-size: 13px !important; }
+
+  /* Bottoni magazzino: più piccoli */
+  #warehouseCard .whActions{ margin-top: 8px !important; }
+  #warehouseCard .whActions .btn{
+    padding: 10px 12px !important;
+    font-size: 12px !important;
+    border-radius: 14px !important;
+  }
+
+  /* Se la colonna è stretta, la barra filtri va su 2 righe ma resta compatta */
+  @media (max-width: 1180px){
+    #warehouseCard .magFilterBar{
+      grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
+    }
+    #warehouseCard .magFilterActions{
+      grid-column: 1 / -1 !important;
+      justify-content: space-between !important;
+      flex-wrap: wrap !important;
+    }
+  }
+}
+
+
+/* ===============================
+   PATCH v16 (Desktop): Titolo/Logo spariscono in modo naturale (no snap)
+   - NIENTE display:none: collassa con transizione (max-height + transform + opacity)
+   - Header senza riquadro: niente background/blur/border
+   - Mantiene allineamento al layout desktop
+   (Solo UI/CSS/JS locale — NON tocca logiche Google/Firebase)
+   =============================== */
+@media (min-width: 1024px){
+  /* Header "pulito": niente riquadro/cornice */
+  header.headerRow{
+    background: transparent !important;
+    backdrop-filter: none !important;
+    border-bottom: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* Animazione naturale di uscita */
+  header.headerRow{
+    overflow: hidden !important;
+    transform: translateY(0);
+    opacity: 1;
+    max-height: 180px; /* abbastanza per logo+titolo */
+    will-change: transform, opacity, max-height;
+    transition:
+      transform 260ms cubic-bezier(.22,.61,.36,1),
+      opacity 200ms ease,
+      max-height 260ms cubic-bezier(.22,.61,.36,1),
+      padding 260ms cubic-bezier(.22,.61,.36,1),
+      margin 260ms cubic-bezier(.22,.61,.36,1);
+  }
+
+  /* Override della vecchia regola (che metteva display:none) */
+  html.deskScrolled header.headerRow{
+    display: flex !important;           /* sovrascrive display:none */
+    transform: translateY(-110%);
+    opacity: 0;
+    max-height: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+    pointer-events: none;
+  }
+
+  /* Se la .wrap cambia padding-top su scroll, rendilo morbido */
+  .wrap{
+    transition: padding-top 260ms cubic-bezier(.22,.61,.36,1);
+  }
+}
+
+
+/* ===== Desktop 3:2 alignment + header "clean" (no box) ===== */
+@media (min-width: 1024px){
+  /* Allinea header e contenuti alla stessa larghezza 3:2, senza "riquadro" */
+  header.headerRow{
+    width: min(100%, var(--deskW32)) !important;
+    margin: 0 auto 12px !important;
+    padding: calc(10px + var(--safe-top)) 18px 10px !important;
+
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 120 !important;
+
+    background: transparent !important;
+    backdrop-filter: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* Evita "riga" vuota sotto header (spazio residuo) */
+  .wrap{ padding-top: 0 !important; }
+}
+
+
+/* ===============================
+   PATCH v18 (Desktop ≥1024): header NON sticky, nessuna logica "appiccicosa" durante scroll
+   - Disattiva sticky/fixed sul header
+   - Neutralizza eventuali classi .deskScrolled residue
+   (Solo UI/CSS — NON tocca Google/Firebase)
+   =============================== */
+@media (min-width: 1024px){
+  header.headerRow{
+    position: static !important;
+    top: auto !important;
+    z-index: auto !important;
+    transform: none !important;
+    opacity: 1 !important;
+    height: auto !important;
+    pointer-events: auto !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+}
+/* Se per qualunque motivo viene applicata la classe, non deve cambiare nulla */
+html.deskScrolled header.headerRow{
+  position: static !important;
+  top: auto !important;
+  z-index: auto !important;
+  transform: none !important;
+  opacity: 1 !important;
+  height: auto !important;
+}
+html.deskScrolled .wrap{
+  padding-top: calc(12px + var(--safe-top)) !important; /* niente "salti" o spazi strani */
+}
+
+
+/* =========================================================
+   MOBILE HEADER = DESKTOP PARITY (stessi elementi, layout mobile)
+   Solo CSS/layout — NON tocca logiche Google/Firebase
+   ========================================================= */
+@media (max-width: 1024px){
+  header.headerRow{
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    padding-top: calc(10px + var(--safe-top) * 0.6) !important;
+    padding-bottom: 10px !important;
+    min-height: 0 !important;
+  }
+  .brand{
+    width: 100% !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+  .brandLogo{
+    width: 56px !important;
+    height: 56px !important;
+    flex: 0 0 auto !important;
+  }
+  .title{
+    font-size: 30px !important;
+    line-height: 0.98 !important;
+  }
+  .subtitle{
+    font-size: 12.5px !important;
+    line-height: 1.25 !important;
+    max-width: 100% !important;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+
+  /* stessa action row del desktop, ma scorre orizzontalmente */
+  .headerRow .actions{
+    width: 100% !important;
+    justify-content: flex-start !important;
+  }
+  .statusRow.actions{
+    width: 100% !important;
+    justify-content: flex-start !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    padding-bottom: 2px !important;
+    scrollbar-width: none;
+  }
+  .statusRow.actions::-webkit-scrollbar{ display:none; }
+
+  .pill{
+    font-size: 12px !important;
+    padding: 6px 9px !important;
+    flex: 0 0 auto !important;
+    max-width: 86vw;
+  }
+  .pill span:last-child{
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 70vw;
+  }
+
+  #btnHeaderRefresh.iconBtn{
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    border-radius: 14px !important;
+    font-size: 18px !important;
+  }
+}
+
+/* Re-abilita elementi header che vecchie regole mobile nascondevano */
+@media (max-width: 640px){
+  header.headerRow .statusRow .pill,
+  header.headerRow .statusRow .pillQuiet,
+  header.headerRow .statusRow #pillPush,
+  header.headerRow .statusRow #pillSync,
+  header.headerRow .statusRow #pillOnline{
+    display: inline-flex !important;
+  }
+  header.headerRow #btnHeaderRefresh.iconBtn{
+    display: inline-flex !important;
+  }
+}
+
+
+
+/* ===============================
+   PATCH v20 (Mobile): Header e riquadri dentro viewport (no overflow)
+   - Header mobile: stessi elementi del desktop, ma in 2 righe con pills scroll orizzontale
+   - Riquadri: nessun elemento esce dallo schermo
+   (Solo CSS/layout — NON tocca logiche Google/Firebase)
+   =============================== */
+@media (max-width: 899px){
+  /* Layout header a colonna */
+  header.headerRow{
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    gap: 10px !important;
+    padding: calc(10px + var(--safe-top)) 0 10px !important;
+    min-height: 0 !important;
+    flex-wrap: nowrap !important;
+  }
+  .brand{
+    width: 100% !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+  .brandLogo{
+    width: 46px !important;
+    height: 46px !important;
+    transform: none !important;
+  }
+  .title{
+    font-size: 30px !important;
+    line-height: 1.0 !important;
+    gap: 0px !important;
+  }
+  /* Mostra la subtitle anche su mobile (clamp a 2 righe) */
+  .subtitle{
+    display: -webkit-box !important;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden !important;
+    font-size: 12px !important;
+    line-height: 1.25 !important;
+    max-width: 100% !important;
+  }
+
+  /* Pills: una riga scrollabile orizzontalmente, senza uscire dallo schermo */
+  .headerRow .statusRow.actions{
+    width: 100% !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    padding: 2px 8px 4px !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    min-height: 44px !important;
+  }
+  .headerRow .statusRow.actions::-webkit-scrollbar{ display:none; }
+  .headerRow .statusRow.actions > *{ flex: 0 0 auto !important; }
+
+  /* Annulla eventuali hide aggressivi per max-width 640 */
+  header.headerRow .statusRow .pill,
+  header.headerRow .statusRow .pillQuiet,
+  header.headerRow .statusRow #pillPush,
+  header.headerRow .statusRow #pillSync,
+  header.headerRow .statusRow #pillOnline{
+    display: flex !important;
+  }
+  #btnHeaderRefresh{ display: inline-flex !important; }
+
+  /* Clamping testi lunghi nelle pills */
+  .pill{ max-width: min(78vw, 520px) !important; }
+  .pill span:last-child{ max-width: 64vw !important; }
+  #txtXmlTime, #txtOnline, #txtSync, #txtPush{
+    max-width: 60vw !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+
+  /* Bottoni */
+  .iconBtn{
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    border-radius: 14px !important;
+  }
+  #pillPush.pillBtn{
+    padding: 7px 10px !important;
+    gap: 8px !important;
+  }
+
+  /* Wrap e cards: niente overflow orizzontale */
+  html, body{ overflow-x: hidden !important; }
+  .wrap{
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+
+  .card{
+    max-width: 100% !important;
+    overflow: hidden !important;
+  }
+  .card, .card *{
+    min-width: 0 !important;
+    max-width: 100%;
+  }
+  .card .bd{ overflow: hidden !important; }
+
+  /* Grid riquadri in singola colonna su mobile */
+  .kv, .row2{ grid-template-columns: 1fr !important; }
+
+  /* Liste e righe: spezza testo e non allargare */
+  .item, .row, .line, .listRow{
+    max-width: 100% !important;
+    overflow: hidden;
+  }
+  .item *, .row *, .line *, .listRow *{ min-width: 0 !important; }
+
+  /* Input/forms sempre dentro */
+  input, select, textarea, button{ max-width: 100% !important; }
+  textarea{ width: 100% !important; }
+}
+
+#cardF480 .details,
+#cardF480 .meta,
+#cardF480 .sub,
+#cardF480 .muted,
+#cardF480 small,
+#cardF480 .tiny,
+#cardF830 .details,
+#cardF830 .meta,
+#cardF830 .sub,
+#cardF830 .muted,
+#cardF830 small,
+#cardF830 .tiny{
+  display:none !important;
+}
+
+/* Multi-modale "Vai in produzione": NO animazioni (fix riquadro bianco) */
+.modalStepWrap{
+  position: relative;
+  overflow: visible;
+  height: auto;
+  transition: none !important;
+}
+
+.modalStep{
+  display: none;
+  opacity: 1;
+  transform: none;
+  transition: none !important;
+  pointer-events: none;
+}
+
+.modalStep.isActive{
+  display: block;
+  pointer-events: auto;
+}
+
+.modalStep, .stepBody, .modalBody, .modalContent{
+  justify-content: flex-start !important;
+  align-content: flex-start !important;
+}
+
+/* Press effect SOLO sulle righe (non su bottoni) dentro multi-modale */
+#prodModalBody .list .item{
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+#prodModalBody .list .item:active{
+  transform: scale(0.98);
+}
+
+@media (max-width: 900px){
+  .statusRow.actions{
+    width: 100%;
+    max-width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    overflow: visible;
+  }
+  .statusRow.actions > *{
+    min-width: 0;
+    max-width: 100%;
+  }
+  .statusRow.actions .pill{
+    flex: 1 1 220px;       /* va a capo se serve */
+    max-width: 100%;
+  }
+  #pillPush{
+    flex: 0 0 auto;
+    max-width: 100%;
+  }
+  #btnHeaderRefresh{
+    flex: 0 0 auto;
+  }
+  /* evita testo infinito */
+  .statusRow.actions .pill span{
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: inline-block;
+    max-width: 100%;
+  }
+}
+
+/* === UI-FIX: Gestione magazzino più grande + NO scroll interno === */
+#warehouseBody .magSimple,
+#warehouseModalBody .magSimple{
+  padding: 16px !important;      /* + qualche px rispetto a prima */
+}
+
+@media (min-width: 900px){
+  #warehouseBody .magSimple,
+#warehouseModalBody .magSimple{
+    min-height: 420px;           /* leggermente più grande, non esagerare */
+  }
+}
+
+/* SOLO la lista del magazzino: niente scroll, deve espandersi */
+#warehouseBody #whOverview.rowsScroll,
+#warehouseModalBody .whOverview.rowsScroll{
+  overflow: visible !important;
+  max-height: none !important;
+  height: auto !important;
+}
+
+/* Se qualche parent impone scroll/altezza, forza visibile SOLO nel magazzino */
+#warehouseBody,
+#warehouseBody .magSimple,
+#warehouseModalBody .magSimple{
+  overflow: visible !important;
+  max-height: none !important;
+  height: auto !important;
+}
+
+/* CODEX: Gestione magazzino — testi mai troncati (vanno a capo dentro la card) */
+#warehouseCard,
+#warehouseBody,
+#whOverview{
+  overflow: visible !important;
+}
+
+#warehouseCard .whOverviewRow,
+#warehouseCard .magRow,
+#warehouseCard .magFilterBar,
+#warehouseCard .magFilterField,
+#warehouseCard .magFilterActions,
+#warehouseCard .magChip,
+#warehouseCard .magFilterInput,
+#warehouseCard .magFilterLabel,
+#warehouseCard .whKpi,
+#whModalBody .whModalRow{
+  min-width: 0;
+  max-width: 100%;
+}
+
+#warehouseCard .whOverviewRow *,
+#warehouseCard .magRow *,
+#warehouseCard .magFilterBar *,
+#warehouseCard .magFilterField *,
+#warehouseCard .magFilterActions *,
+#warehouseCard .magChip *,
+#warehouseCard .magFilterInput *,
+#warehouseCard .magFilterLabel *,
+#warehouseCard .whKpi *,
+#whModalBody .whModalRow *{
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+#warehouseCard .whOverviewRow,
+#warehouseCard .magRow,
+#whModalBody .whModalRow{
+  height: auto !important;
+}
+
+/* Gestione magazzino: le righe restano cliccabili sopra eventuali overlay/press-effect */
+#warehouseBody #whOverview,
+#warehouseBody .whOverviewRow,
+#warehouseModalBody .whOverview,
+#warehouseModalBody .whOverviewRow{
+  pointer-events: auto !important;
+  position: relative;
+  z-index: 1;
+}
+#warehouseBody .whOverviewRow::after{
+  pointer-events: none;
+}
+
+
+
+/* ===============================
+   PATCH v16 (Desktop ≥1024): Gestione magazzino — NON tagliare righe (niente scroll interno)
+   - Rimuove i limiti (max-height/overflow) che “clippano” o rendono scrollabile internamente il magazzino
+   - Lascia che la card cresca e che sia la pagina/.wrap a scrollare
+   (Solo UI/CSS — NON tocca logiche Google/Firebase)
+   =============================== */
+@media (min-width: 1024px){
+  /* Consenti alla card di crescere (niente clipping) */
+  #warehouseCard,
+  #warehouseCard .bd{
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: auto !important;
+  }
+
+  /* Il body del magazzino deve mostrare TUTTE le righe senza scroll interno */
+  #warehouseBody{
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: auto !important;
+  }
+
+  /* Se esiste un wrapper interno “scroll”, disattivalo SOLO nel magazzino */
+  #warehouseBody .rowsScroll,
+  #warehouseBody .list,
+  #warehouseBody .items,
+  #warehouseBody .rows{
+    overflow: visible !important;
+    max-height: none !important;
+    height: auto !important;
+  }
+}
+
+
+
+/* ===============================
+   PATCH v17 (Mobile ≤899px): Header Apple-style + logo più grande + pulsanti ordinati
+   - Logo +30% (o più) e allineamento migliore di "Hub Linea / Polveri"
+   - Mantieni Refresh, rimuovi UI "Aggiornamento" su mobile
+   - Sfondo mobile uguale al desktop (fallback per Safari iOS)
+   =============================== */
+@media (max-width: 899px){
+  /* Fallback sfondo come desktop (in alcuni Safari iOS il body::before fixed può rendere diverso) */
+  html, body{
+    background:
+      radial-gradient(900px 900px at 20% 18%, rgba(10,132,255,.14), transparent),
+      radial-gradient(1100px 1100px at 82% 12%, rgba(52,199,89,.10), transparent),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%) !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+  }
+
+  /* Brand: logo più grande e testo perfettamente allineato */
+  header.headerRow .brand{
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+  header.headerRow .brandLogo{
+    width: 64px !important;
+    height: 64px !important;
+    transform: none !important;
+  }
+  header.headerRow .titleWrap{
+    gap: 3px !important;
+  }
+  header.headerRow .title{
+    font-size: 32px !important;
+    line-height: 0.98 !important;
+    gap: 0px !important;
+  }
+  header.headerRow .subtitle{
+    font-size: 12.5px !important;
+    line-height: 1.3 !important;
+  }
+
+  /* Rimuovi "Aggiornamento" (mantieni solo Refresh) */
+  #pillSync{ display:none !important; }                  /* “Aggiornamento…” */
+  header.headerRow .statusRow.actions > .pill:not([id]){ /* “Ordini: aggiornati …” */
+    display:none !important;
+  }
+
+  /* Pulsanti e pill: una riga pulita, senza scroll orizzontale */
+  header.headerRow .statusRow.actions{
+    overflow: visible !important;
+    overflow-x: visible !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 10px !important;
+  }
+  #pillOnline{
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  #pillPush{ flex: 0 0 auto !important; }
+  #btnHeaderRefresh{ flex: 0 0 auto !important; }
+
+  #pillPush.pillBtn{
+    padding: 9px 12px !important;
+    border-radius: 16px !important;
+  }
+  .iconBtn{
+    width: 42px !important;
+    height: 42px !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    border-radius: 16px !important;
+  }
+}
+
+
+
+/* ===============================
+   PATCH v19 (Mobile ≤899px): Background bianco tenue come desktop
+   - Su schermi piccoli i radial possono “colorare” troppo: manteniamo SOLO il gradiente base desktop
+   - Forza anche fallback su html/body per Safari iOS
+   =============================== */
+@media (max-width: 899px){
+  body::before{
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%) !important;
+  }
+  html, body{
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%) !important;
+    background-size: cover !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+  }
+}
+
+
+
+/* ===============================
+   PATCH v21 (Mobile ≤899px): Operatività in 2 colonne (come desktop)
+   - I riquadri dentro #opsCard (Righe/Kg/Bobine/Etichette ecc.) non devono essere 1 sopra l’altro
+   - Griglia 2 colonne per ridurre altezza del riquadro Operatività
+   =============================== */
+@media (max-width: 899px){
+  #opsCard .kv{
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  #opsCard .kv > .k{
+    padding: 10px 10px !important;
+    border-radius: 16px !important;
+    min-height: 0 !important;
+  }
+  #opsCard .kv > .k .t{
+    font-size: 12px !important;
+    line-height: 1.15 !important;
+  }
+  #opsCard .kv > .k .v{
+    font-size: 18px !important;
+    line-height: 1.1 !important;
+  }
+  #opsCard .kv > .k .muted{
+    font-size: 11.5px !important;
+    line-height: 1.2 !important;
+  }
+}
+
+
+
+/* ===============================
+   PATCH v22: Banner “Avviso operatori” (topAlertBanner)
+   - Giallo, piccolo, full-width, fisso in alto
+   - Scrolling automatico continuo (marquee)
+   - Niente scroll interno / niente card-style
+   =============================== */
+#topAlertBanner{
+  left: 0 !important;
+  right: 0 !important;
+  top: 0 !important;
+  border-radius: 0 !important;
+  padding: calc(env(safe-area-inset-top, 0px) + 6px) 12px 6px !important;
+  background: rgba(255, 214, 10, .96) !important; /* iOS yellow */
+  backdrop-filter: blur(0px) !important;
+  box-shadow: 0 10px 24px rgba(0,0,0,.18) !important;
+  border: 0 !important;
+  color: rgba(20,20,20,.96) !important;
+  align-items: center !important;
+  gap: 10px !important;
+  max-height: none !important;
+  overflow: hidden !important;
+  min-height: 32px !important;
+}
+
+/* Marquee */
+#topAlertBanner .topAlertText{
+  flex: 1 !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  word-break: normal !important;
+  font-weight: 900 !important;
+  letter-spacing: .01em !important;
+  font-size: 13px !important;
+  line-height: 1.05 !important;
+}
+#topAlertBanner .topAlertTrack{
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  width: max-content;
+  will-change: transform;
+  animation: topAlertMarquee 18s linear infinite;
+}
+#topAlertBanner .topAlertMsg{
+  display: inline-block;
+  padding-right: 56px; /* spazio tra ripetizioni */
+}
+
+/* Close button (solo admin via JS) */
+#topAlertBanner .topAlertClose{
+  border: none !important;
+  background: rgba(0,0,0,.12) !important;
+  color: rgba(20,20,20,.96) !important;
+  border-radius: 12px !important;
+  padding: 6px 10px !important;
+  font-weight: 900 !important;
+  cursor: pointer !important;
+  flex: 0 0 auto !important;
+}
+
+@keyframes topAlertMarquee{
+  from{ transform: translateX(0); }
+  to{ transform: translateX(-50%); }
+}
+
+
+
+/* ===============================
+   PATCH v23: Assenze (mobile operatori)
+   - Mostra "Programma un'assenza" SOLO a non-admin su mobile
+   - Sheet + campi date in 2 colonne
+   =============================== */
+@media (max-width: 820px){
+  body.role-admin .operatorOnly{ display:none !important; }
+
+  #absenceCard{ margin-top: 14px; }
+  .absenceDates{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .absenceHint{
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  #absenceModal .sbd{ padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); }
+}
+@media (min-width: 821px){
+  #absenceCard{ display:none !important; }
+}
+
+
+
+/* ===============================
+   PATCH v24: Mobile operator UX
+   - Centro notifiche: solo "Cancella notifiche" per non-admin su mobile
+   - Segnala problema / Magazzino: diventano pulsanti (aprono sheet)
+   - Avviso operatori: cliccabile (apre sheet dettaglio)
+   =============================== */
+:root{
+  --pillYellow: rgba(255, 204, 0, .86);
+}
+
+/* Centro notifiche: operatori mobile -> solo tasto cancella */
+@media (max-width: 820px){
+  body.role-operator #btnNotifCompleted,
+  body.role-operator #btnTogglePush,
+  body.role-operator #notifAdminBox{
+    display:none !important;
+  }
+  body.role-operator #notifRowOperator{
+    display:flex !important;
+  }
+}
+
+/* Segnala problema: su mobile operator nascondi textarea inline */
+@media (max-width: 820px){
+  body.role-operator #issueCard textarea,
+  body.role-operator #issueCard #btnSendIssue{
+    display:none !important;
+  }
+  body.role-operator #btnIssueOpen{
+    display:inline-flex !important;
+  }
+}
+
+/* Magazzino: su mobile operator mostro solo pulsante, righe nel modal */
+@media (max-width: 820px){
+  body.role-operator #warehouseBody{
+    display:none !important;
+  }
+  body.role-operator #btnWarehouseOpen{
+    display:inline-flex !important;
+  }
+}
+
+/* Avviso operatori: trattalo come pulsante cliccabile su mobile */
+@media (max-width: 820px){
+  #topAlertBanner{
+    cursor:pointer;
+  }
+  #topAlertBanner .topAlertOpen{
+    display:inline-flex !important;
+  }
+}
+
+@media (max-width: 820px){ }
+
+#topAlertBanner .topAlertOpen{ display:none; }
+@media (max-width: 820px){ #topAlertBanner .topAlertOpen{ display:inline-flex !important; } }
+
+/* PATCH v27: wrap statusRow actions on small screens (prevents header clipping) */
+@media (max-width: 820px){
+  .statusRow.actions{
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+  }
+  .statusRow.actions .pillBtn{
+    flex: 0 0 auto;
+  }
+}
+
+
+/* PATCH v30: Call Matteo button bottom (mobile operator) */
+#callMatteoCard{ display:none; }
+@media (max-width: 820px){
+  body.role-operator #callMatteoCard{ display:block !important; }
+}
+@media (min-width: 821px){
+  #callMatteoCard{ display:none !important; }
+}
+
+
+/* PATCH v31: Warehouse as button everywhere (desktop + mobile) */
+#btnWarehouseOpen{ display:inline-flex !important; }
+#warehouseBody{ display:none !important; }
+
+
+/* PATCH v32: iPhone sheets polish */
+@media (max-width: 820px){
+  .overlay{ padding: 12px; padding-bottom: calc(12px + var(--safe-bot)); }
+  .sheet{
+    width: 100%;
+    max-width: 100%;
+    border-radius: 22px;
+  }
+  .sheet .sbd{ padding: 14px; padding-bottom: calc(18px + var(--safe-bot)); }
+  .sheet textarea{ min-height: 140px; }
+  .sheet .btn, .sheet .primaryBtn{ border-radius: 16px; }
+}
+
+
+/* PATCH v33: Centro notifiche: unico tasto 'Cancella notifiche' */
+#btnNotifCompleted, #btnTogglePush, #notifAdminBox{ display:none !important; }
+#notifRowOperator{ display:flex !important; }
+
+
+/* PATCH v34: warehouse card compact on desktop (since it's a button now) */
+@media (min-width: 1025px){
+  #warehouseCard{
+    min-height: auto !important;
+    display:block !important;
+  }
+  #warehouseCard .bd{ flex: 0 0 auto !important; }
+}
+
+
+/* PATCH v35: warehouse as button on desktop (and mobile) */
+#btnWarehouseOpen{ display:inline-flex !important; align-items:center; justify-content:center; gap:10px; }
+#warehouseBody{ display:none !important; }
+
+
+
+/* PATCH v36: mostra panoramica magazzino nella HOME (fuori dal modale) */
+#warehouseBody{ display:block !important; }
+@media (max-width: 820px){
+  body.role-operator #warehouseBody{ display:block !important; }
+}
+#warehouseCard .whOverviewRow.whStatic{ cursor: default !important; transform:none !important; }
+#warehouseCard .whOverviewRow.whStatic:hover{ transform:none !important; box-shadow: 0 14px 28px rgba(0,0,0,.07) !important; }
+#warehouseCard .whOverviewRow.whStatic:active{ transform:none !important; }
+
+
+/* PATCH v35: modal iPhone tuning */
+@media (max-width: 820px){
+  .overlay{ align-items:flex-end; justify-content:center; padding: 12px; padding-top: calc(12px + var(--safe-top)); }
+  .sheet{ width:100%; max-height: calc(100vh - 24px - var(--safe-top) - var(--safe-bot)); border-radius: 22px; }
+  .sheet .shd{ padding: 14px 14px; }
+  .sheet .sbd{ padding: 14px; }
+  .sheet input, .sheet textarea, .sheet select{ width:100%; box-sizing:border-box; }
+  .sheet .x{ width:42px; height:42px; border-radius: 14px; }
+}

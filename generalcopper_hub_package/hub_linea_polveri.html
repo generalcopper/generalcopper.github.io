@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="it" translate="no">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"/>
+  <meta name="google" content="notranslate"/>
+  <meta http-equiv="Content-Language" content="it"/>
+  <meta name="color-scheme" content="light"/>
+  <!-- // UI-FIX: anticache --><meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <!-- // UI-FIX: anticache --><meta http-equiv="Pragma" content="no-cache" />
+  <!-- // UI-FIX: anticache --><meta http-equiv="Expires" content="0" />
+  <title>Hub Linea Polveri</title>
+  <link rel="stylesheet" href="assets/css/theme.css"/>
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%232e7bff%27/%3E%3Cpath d=%27M22 43c0-11 8-20 20-20h2v6h-2c-8 0-14 6-14 14v2h-6v-2z%27 fill=%27white%27/%3E%3Cpath d=%27M40 33a6 6 0 1 1 0-12h2v6h-2a0 0 0 0 0 0 0 0 0 0 0 0 0 6z%27 fill=%27white%27 opacity=%270.9%27/%3E%3C/svg%3E">
+  
+
+  <link rel="manifest" href="/tabellone-produzione-live/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#0b0f14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Hub Polveri">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head>
+<body>
+  <!-- Startup legal + boot -->
+  <div id="startup">
+    <div class="startupCard">
+      <div class="a">Avviso aziendale</div>
+      <div class="b">
+        I dati visualizzati in questo sistema sono <b>riservati</b> e destinati esclusivamente all’uso interno.<br/>
+        È vietata qualsiasi condivisione o diffusione non autorizzata al di fuori dell’azienda.<br/>
+        Eventuali violazioni potranno comportare <b>provvedimenti disciplinari</b> e <b>azioni legali</b> secondo quanto previsto dalle normative vigenti.
+        <div class="bootBar"><div id="bootFill"></div></div>
+        <div id="bootMsg" class="bootMsg">BOOT: inizializzazione…</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="authLoader" class="authLoader" role="status" aria-live="polite">
+    <div class="dot" aria-hidden="true"></div>
+    <div class="txt">Verifica accesso…</div>
+  </div>
+
+  
+  <!-- Auth gate -->
+  <div id="authGate" role="dialog" aria-modal="true">
+    <div class="authCard">
+      <div class="ah">Accesso operatore</div>
+      <div class="ab" id="authBody"></div>
+    </div>
+  </div>
+
+
+  <!-- Banner annullamento -->
+  <div id="cancelBanner" class="topBanner" role="status" aria-live="polite">
+    <div class="icon">⛔️</div>
+    <div class="body">
+      <div class="title">Produzione annullata</div>
+      <div class="sub" id="cancelBannerSub">L’ordine è stato annullato.</div>
+    </div>
+    <button class="closeBtn" id="cancelBannerClose" type="button">Chiudi</button>
+  </div>
+
+  <div class="wrap">
+    <header class="headerRow">
+      <div class="brand">
+        <img class="brandLogo" src="./logo%20general%20copper.png" alt="General Copper" decoding="async" loading="eager">
+        <div class="titleWrap">
+          <div class="title" aria-label="Hub linea polveri">
+            <span class="titleLine">Hub Linea</span>
+            <span class="titleLine accent">Polveri</span>
+          </div>
+          <div class="subtitle">Benvenuto operatore <b id="hdrUser">Ludovico</b>, questo mese hai prodotto <span id="hdrMonthKg">0</span> kg e hai concluso <span id="hdrMonthOrders">0</span> ordini.</div>
+        </div>
+      </div>
+      <div class="statusRow actions">
+        <div class="pill" id="pillOnline"><span class="dot warn" id="dotOnline"></span><span id="txtOnline">Stato: sincronizzazione…</span></div>
+        <div class="pill"><span class="dot ok"></span><span id="txtXmlTime">Ordini: aggiornati 2025-12-23T16:16:18.395Z</span></div>
+        <div class="pill pillQuiet" id="pillSync" style="display: flex;"><span class="dot warn" id="dotSync"></span><span id="txtSync">Aggiornamento…</span></div>
+
+        <button class="pill pillBtn" id="pillPush" type="button" title="Centro notifiche e push">
+          <span class="dot" id="dotPush"></span>
+          <span id="txtPush">Notifiche</span>
+          <span class="pillBadge" id="pillPushBadge" style="display: none;">0</span>
+        </button>
+<button id="btnHeaderRefresh" class="iconBtn" type="button" aria-label="Aggiorna" title="Aggiorna">
+          <span class="icon" aria-hidden="true">⟳</span>
+          <span class="errBadge" id="refreshErrBadge">Errore rete</span>
+        </button>
+      </div>
+    </header>
+    <div class="grid homeWrapOrMainContainer desktopShell">
+      <div class="desktopCol mainCol">
+        <div class="card heroCard" id="opsCard">
+          <div class="hd">
+            <h2>Operatività</h2>
+            <div class="badge" id="badgeCounts">—</div>
+          </div>
+          <div class="bd">
+            <button class="primaryBtn" id="btnGoProd">VAI IN PRODUZIONE</button>
+
+            <div style="height:12px"></div>
+
+            <div id="partialBanner" class="warnBanner pressCard fadeCard" style="display:none;" role="button" tabindex="0" aria-label="Ordini parzialmente conclusi">
+              <div class="icon">⚠️</div>
+              <div class="txt">
+                <div class="t" id="partialBannerTitle">Ci sono ordini parzialmente conclusi in corso</div>
+                <div class="s" id="partialBannerSub">Apri per vedere solo gli ordini parziali e concludere.</div>
+              </div>
+              <div class="badge">Apri</div>
+            </div>
+
+            <div style="height:12px"></div>
+
+            <div id="prodStrip" class="bigStrip" style="display:none;">
+              <div class="label">Produzione in corso</div>
+              <div class="marquee"><span id="prodMarquee">—</span></div>
+              <div class="meta">
+                <div class="metaCount"><b id="prodCount">0</b> attività attive</div>
+                <div class="metaHint">Tap per dettagli e conclusione</div>
+              </div>
+            </div>
+
+            <div style="height:12px"></div>
+
+            <div class="kv">
+              <div class="k">
+                <div class="t">Righe polveri</div>
+                <div class="v" id="kPowderLines">—</div>
+              </div>
+              <div class="k">
+                <div class="t">Kg totali</div>
+                <div class="v" id="kPowderKg">—</div>
+                <div class="muted" id="kPowderMeta" style="margin-top:4px; font-size:12px;">Calcolato su 0 righe visibili</div> <!-- // UI-FIX: kg-totali -->
+              </div>
+              <div class="k" id="cardF480">
+                <div class="t">Bobine F480 (stima)</div>
+                <div class="v" id="kBobineF480">—</div>
+                <div class="muted" id="kBobineF480Meta" style="margin-top:4px; font-size:12px;">Stima non disponibile</div>
+              </div>
+              <div class="k" id="cardF830">
+                <div class="t">Bobine F830 (stima)</div>
+                <div class="v" id="kBobineF830">—</div>
+                <div class="muted" id="kBobineF830Meta" style="margin-top:4px; font-size:12px;">Stima non disponibile</div>
+              </div>
+            </div>
+            <div class="muted" id="kBobineUnknown" style="margin-top:6px; font-size:12px; display:none;">Non classificati: — kg</div>
+
+          </div>
+        </div>
+
+        <div class="card" id="completedCard">
+          <div class="hd">
+            <h2 class="cardTitle">Ordini conclusi</h2>
+            <div class="cardTopActions adminOnly">
+              <button type="button" class="miniBtn" data-action="print" data-target="#completedCard">Stampa</button>
+              <button type="button" class="miniBtn" data-action="share" data-target="#completedCard">Condividi</button>
+            </div>
+            <div class="badge" id="completedBadge">0</div>
+          </div>
+          <div class="bd">
+            <div class="rowsScroll" id="completedBody">
+              <div class="list" id="completedList"></div>
+              <div class="muted" id="completedEmpty" style="display:none;">Nessuna produzione conclusa registrata.</div>
+            </div>
+          </div>
+        </div>
+        <div id="warehouseAnchor" style="display:none;" aria-hidden="true"></div>
+
+        <!-- Call Matteo (mobile operator) -->
+        <div class="card operatorOnly" id="callMatteoCard">
+          <div class="bd">
+            <button class="primaryBtn" id="btnCallMatteoBig" aria-label="Chiama Matteo" style="width:100%; border-radius:18px; padding:18px 18px;">Chiama Matteo</button>
+          </div>
+        </div>
+<div class="card" id="warehouseCard">
+          <div class="hd">
+            <h2 class="cardTitle">Gestione magazzino</h2>
+            <div class="cardTopActions adminOnly">
+              <button type="button" class="miniBtn" data-action="print" data-target="#warehouseCard">Stampa</button>
+              <button type="button" class="miniBtn" data-action="share" data-target="#warehouseCard">Condividi</button>
+            </div>
+            <div class="badge" id="warehouseBadge">—</div>
+          </div>
+          <div class="bd">
+            <button class="btn" id="btnWarehouseOpen" style="width:100%; display:none;">Apri gestione magazzino</button>
+            <div style="height:10px"></div>
+
+            <div id="warehouseBody"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="desktopCol sideCol">
+        <div class="adminMobileHeader adminOnly" id="adminMobileHeader">
+          <div class="eyebrow">Hub admin</div>
+          <div class="adminMobileTitle">Strumenti amministratore</div>
+          <div class="adminMobileSub">Parità contenuti desktop anche su mobile.</div>
+        </div>
+        <div class="adminMobileStack" id="adminMobileStack">
+          <div class="card introCard adminOnly" id="desktopSummaryCard">
+            <div class="introTop">
+              <div class="eyebrow">Hub admin</div>
+              <div class="introTitle">Panoramica operativa</div>
+              <div class="introLead">Vista coerente con il layout mobile, dedicata agli amministratori.</div>
+            </div>
+            <div class="summaryGrid">
+              <div class="summaryTile">
+                <div class="t">Fatturato lordo</div>
+                <div class="summaryValue blur" id="fatValue">€ —</div>
+                <div class="muted" id="fatSubtitle">Visibile per gli amministratori su ogni dispositivo.</div>
+              </div>
+              <div class="summaryTile">
+                <div class="t">Produzione mese</div>
+                <div class="summaryValue"><span id="deskMonthKg">—</span> kg</div>
+                <div class="muted">Ordini conclusi: <span id="deskMonthOrders">—</span></div>
+              </div>
+              <div class="summaryTile">
+                <div class="t">Supporto rapido</div>
+                <div class="summaryActions">
+                  <button class="btn ghost" id="btnCallMatteo" style="width:100%;">Chiama Matteo</button>
+                  <button class="btn ghost" id="btnOpenStats" style="width:100%;">Statistiche</button>
+                </div>
+                <div class="muted">Interventi, assistenza e apertura dashboard statistiche.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mobileAssignInfo" id="mobileAllowInfo">Ordini assegnati: <span id="mobileAllowCount">—</span><span id="mobileAllowMsg" style="margin-left:6px; color:var(--muted); font-weight:800;"></span></div>
+
+          <div id="mobileSendAnchor" style="display:none;" aria-hidden="true"></div>
+          <div id="mobileSendCard" class="adminPanel adminOnly" style="display:none;">
+            <div class="mobileSendShell">
+              <div class="mobileSendTopbar">
+                <div class="mobileSendHeader">
+                  <div class="mobileSendTitleCol">
+                    <div class="panelTitle">Invio ordini a mobile</div>
+                    <div class="mobileStatsLine" aria-live="polite">
+                      <span class="statLabel">Totali:</span> <b id="mobileAllowTotal">—</b>
+                      <span class="statSep">·</span>
+                      <span class="statLabel">Inviati:</span> <b id="mobileAllowSent">—</b>
+                      <span class="statSep">·</span>
+                      <span class="statLabel">Match:</span> <b id="mobileAllowMatch">—</b>
+                    </div>
+                    <div class="panelSub mobileSendSubline" id="mobileAllowUpdate">Aggiornato —</div>
+                    <div class="panelSub" id="mobileAllowUpdatedBy">—</div>
+                  </div>
+                  <div class="mobileSendStatus">
+                    <div class="statusBadge" id="mobileAllowStatus">Salvato</div>
+                    <div class="saveBadge" id="mobileAllowFeedback">Stato: —</div>
+                    <div class="saveBadge" id="mobileAllowResetStatus">Pronto al reset</div>
+                  </div>
+                </div>
+                <div class="mobileSendToolbar">
+                  <input id="mobileAllowSearch" class="adminSearch" type="search" placeholder="Cerca cliente, prodotto, numero">
+                  <div class="mobileSendToolbarBtns">
+                    <button class="btn actionPrimary" id="btnSaveMobileAllow" type="button">Invia</button>
+                    <button class="btn actionGhost" id="btnResetMobileAllow" type="button">Reset</button>
+                  </div>
+                  <div class="microActions">
+                    <button class="textAction" id="btnAllowSelectAll" type="button">Seleziona filtrati</button>
+                    <span class="statSep">·</span>
+                    <button class="textAction" id="btnAllowClear" type="button">Deseleziona filtrati</button>
+                  </div>
+                </div>
+              </div>
+              <div class="mobileSendBody">
+                <div class="mobileSendListPane">
+                  <div class="listHead">
+                    <div class="panelSub">Clicca una riga per inviare o rimuovere dall’app mobile.</div>
+                  </div>
+                  <div class="adminList rowsScroll" id="mobileSendList"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card adminOnly" id="alertAdminCard" style="display:none;">
+            <div class="hd">
+              <h2>Avviso operatori</h2>
+              <div class="badge" id="alertAdminStatus">—</div>
+            </div>
+            <div class="bd">
+              <div class="muted">Banner prioritario per gli operatori linea polveri.</div>
+              <div style="height:8px"></div>
+              <textarea id="alertMessageInput" placeholder="Testo avviso (mostrato agli operatori)" style="width:100%; padding:12px; border-radius:14px; border:1px solid var(--stroke); min-height:90px; font-weight:800;"></textarea>
+              <div style="height:8px"></div>
+              <div class="row2">
+                <input id="alertExpireInput" type="number" min="0" step="1" inputmode="numeric" placeholder="Durata minuti (0 = nessuna scadenza)" style="width:100%; padding:12px; border-radius:14px; border:1px solid var(--stroke); font-weight:900;">
+                <button class="btn good" id="btnSendAlert" type="button" style="width:100%;">Invia avviso</button>
+                <button class="btn bad" id="btnCancelAlert" type="button" style="width:100%; margin-top:8px;">Annulla avviso</button>
+              </div>
+              <div class="muted" id="alertFeedback" style="margin-top:6px;"></div>
+              <div id="adminLastAlert" class="lastAlertBox" style="display:none">
+                <div class="lastAlertLabel">Ultimo avviso inviato</div>
+                <div class="lastAlertText" id="adminLastAlertText"></div>
+              </div>
+            </div>
+          </div>
+
+          <div id="statsCardAnchor" style="display:none;" aria-hidden="true"></div>
+          <div id="statsProduzione" style="position:relative; top:-6px;" aria-hidden="true"></div>
+          <div class="card adminOnly" miniCard id="statsProdCard">
+            <div class="hd">
+              <h2>Statistiche produzione</h2>
+              <div class="badge" id="statsBadge">—</div>
+            </div>
+            <div class="bd">
+              <div class="muted">Classifica live (kg totali e velocità media) per gli amministratori.</div>
+              <div style="height:10px"></div>
+              <div class="rowsScroll" id="statsBody">
+                <div id="operatorLeaderboard"></div>
+                <div id="statsList" class="list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="issueCard">
+          <div class="hd">
+            <h2>Segnala un problema</h2>
+          </div>
+          <div class="bd">
+            <div class="muted">Macchina non funzionante, materiale assente, o anomalie: raccontalo qui. La segnalazione resta interna.</div>
+            <div style="height:10px"></div>
+            <button class="btn" id="btnIssueOpen" style="width:100%; display:none;">Segnala un problema</button>
+            <div style="height:10px"></div>
+
+            <textarea id="issueText" placeholder="Esempio: 'Macchina dosatrice non parte' oppure 'Prodotto non disponibile in magazzino'. Aggiungi ordine/cliente se utile…"></textarea>
+            <div style="height:10px"></div>
+            <button class="btn good" id="btnSendIssue" style="width:100%;">Invia segnalazione</button>
+          </div>
+        </div>
+
+
+        <div class="card operatorOnly" id="absenceCard">
+          <div class="hd">
+            <h2>Programma un'assenza</h2>
+          </div>
+          <div class="bd">
+            <div class="absenceHint">Se devi assentarti, invia una richiesta: l’amministrazione la vedrà nel Centro notifiche.</div>
+            <div style="height:10px"></div>
+            <button class="btn" id="btnAbsenceOpen" style="width:100%;">Programma un'assenza</button>
+          </div>
+        </div>
+
+        <div class="muted" style="text-align:center;">© General Copper SRL · Uso interno</div>
+      </div>
+    </div>
+  </div>
+
+  
+  <!-- Warehouse detail modal -->
+  <div id="whModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modalCard">
+      <div class="modalTop">
+        <div>
+          <div class="modalTitle" id="whModalTitle">Dettaglio magazzino</div>
+          <div class="modalSub" id="whModalSub">—</div>
+          <div class="modalCalc" id="whModalCalc" style="display:none"></div>
+        </div>
+        <button class="modalClose" id="whModalClose" aria-label="Chiudi">×</button>
+      </div>
+      <div class="modalBody" id="whModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Notifications modal -->
+  <div id="notifModal" class="overlay" role="dialog" aria-modal="true">
+    <div class="sheet">
+      <div class="shd">
+        <div class="titleCol">
+          <div class="h">Centro notifiche</div>
+          <div class="muted" id="notifSub">Push, messaggi interni e registro.</div>
+        </div>
+        <button class="x" id="notifClose" aria-label="Chiudi">×</button>
+      </div>
+      <div class="sbd" id="notifBody">
+        <div class="stepTitle">Inbox</div>
+        <div class="muted" id="notifStatus">Caricamento notifiche…</div>
+        <div style="height:8px"></div>
+        <div id="notifUnavailable" class="alertBanner" style="display:none;">
+          <div class="label">Centro notifiche non disponibile (permessi o connessione).</div>
+          <div class="hint">Nessun blocco: l’app continua a funzionare.</div>
+        </div>
+        <div id="notifList" class="notifList"></div>
+        <div class="notifEmpty" id="notifEmpty" style="display:none;">Nessuna notifica disponibile.</div>
+        <div style="height:12px"></div>
+        <div class="row2">
+          <button class="btn ghost" id="btnNotifCompleted" style="width:100%;">Registro conclusi</button>
+          <button class="btn" id="btnTogglePush" style="width:100%;">Gestisci push</button>
+        </div>
+        <div style="height:12px"></div>
+        <div class="row2" id="notifRowOperator" style="display:none;">
+          <button class="btn bad" id="btnClearNotifs" style="width:100%;">Cancella notifiche</button>
+        </div>
+        <div style="height:12px"></div>
+        <div id="notifAdminBox" style="display:none;">
+          <div class="stepTitle">Invia notifica (admin)</div>
+          <div class="muted">Messaggio a tutti gli operatori linea polveri (push o inbox). Richiede permessi Firestore.</div>
+          <div style="height:8px"></div>
+          <input type="text" id="notifTitle" placeholder="Titolo (es. Aggiornamento impianto)" style="width:100%; padding:12px; border-radius:14px; border:1px solid var(--stroke); font-weight:900;"/>
+          <div style="height:8px"></div>
+          <textarea id="notifBodyInput" placeholder="Testo notifica" style="width:100%; padding:12px; border-radius:14px; border:1px solid var(--stroke); min-height:90px; font-weight:800;"></textarea>
+          <div style="height:8px"></div>
+          <button class="btn good" id="btnSendNotif" style="width:100%;">Invia a tutti</button>
+          <div class="muted" id="notifAdminFeedback" style="margin-top:6px;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- History detail modal -->
+  <div id="histModal" class="overlay" role="dialog" aria-modal="true">
+    <div class="sheet" id="histModalSheet">
+      <div class="shd">
+        <div class="titleCol" id="histModalHeader">
+          <div class="h cardTitle" id="histTitle">Dettaglio produzione</div>
+          <div class="sub" id="histSub">—</div>
+        </div>
+        <div class="modalTopActions adminOnly">
+          <button type="button" class="miniBtn" data-action="print" data-target="#histModalSheet">Stampa</button>
+          <button type="button" class="miniBtn" data-action="share" data-target="#histModalSheet">Condividi</button>
+        </div>
+        <button class="x" id="histClose" aria-label="Chiudi">×</button>
+      </div>
+      <div class="sbd" id="histBody"></div>
+    </div>
+  </div>
+
+<!-- Toast overlay -->
+  <div id="toast" class="toast">
+    <div class="tt" id="toastTitle">Attenzione</div>
+    <div class="tb" id="toastBody">—</div>
+  </div>
+
+  <!-- Production modal -->
+  <div id="prodModal" class="overlay" role="dialog" aria-modal="true">
+    <div class="sheet">
+      <div class="shd">
+        <div class="titleCol">
+          <div class="h" id="prodModalTitle">Produzione</div>
+          <div class="selCounter" id="selectionCounter" style="display:none;">0 righe selezionate</div>
+        </div>
+        <button class="x" id="prodModalClose" aria-label="Chiudi">×</button>
+      </div>
+      <div class="sbd">
+        <div class="modalStepWrap" id="prodModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Running productions modal -->
+  <div id="runningModal" class="overlay" role="dialog" aria-modal="true">
+    <div class="sheet">
+      <div class="shd">
+        <div class="h">Produzione in corso</div>
+        <button class="x" id="runningClose" aria-label="Chiudi">×</button>
+      </div>
+      <div class="sbd" id="runningBody"></div>
+    </div>
+  </div>
+
+  
+  <!-- Absence request modal (operatori) -->
+  <div id="absenceModal" class="overlay" role="dialog" aria-modal="true" aria-label="Programma un'assenza" style="display:none;">
+    <div class="sheet">
+      <div class="shd">
+        <div class="titleCol">
+          <div class="h">Programma un'assenza</div>
+          <div class="muted">Compila date e motivazione. Verrà notificato l’amministratore.</div>
+        </div>
+        <button class="x" id="absenceClose" aria-label="Chiudi">×</button>
+      </div>
+      <div class="sbd">
+        <div class="absenceDates">
+          <div class="field" style="margin-bottom:0;">
+            <div class="muted">Da</div>
+            <input id="absFrom" type="datetime-local" />
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <div class="muted">A</div>
+            <input id="absTo" type="datetime-local" />
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:10px;">
+          <div class="muted">Motivazione</div>
+          <textarea id="absReason" placeholder="Es. visita medica, permesso personale, ecc."></textarea>
+        </div>
+
+        <div id="absFeedback" class="muted" style="font-weight:900; margin-top:6px;"></div>
+
+        <div style="height:10px"></div>
+        <button class="btn good" id="btnAbsenceSend" style="width:100%;">Invia richiesta</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Operator alert modal -->
+  <div id="alertModal" class="overlay" role="dialog" aria-modal="true" aria-label="Avviso operatori" style="display:none;">
+    <div class="sheet">
+      <div class="shd">
+        <div class="titleCol">
+          <div class="h">Avviso operatori</div>
+          <div class="muted">Messaggio attivo.</div>
+        </div>
+        <button class="x" id="alertClose" aria-label="Chiudi">×</button>
+      </div>
+      <div class="sbd">
+        <div class="card" style="margin:0;">
+          <div class="bd">
+            <div id="alertModalText" style="font-weight:900; white-space:pre-wrap;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Warehouse modal (mobile) -->
+  <div id="warehouseModal" class="overlay" role="dialog" aria-modal="true" aria-label="Gestione magazzino" style="display:none;">
+    <div class="sheet">
+      <div class="shd">
+        <div class="titleCol">
+          <div class="h">Gestione magazzino</div>
+          <div class="muted">Riepilogo materiali e residui.</div>
+        </div>
+        <button class="x" id="warehouseClose" aria-label="Chiudi">×</button>
+      </div>
+      <div class="sbd">
+        <div class="card" style="margin:0;">
+          <div class="hd">
+            <h2 class="cardTitle">Magazzino</h2>
+            <div class="badge" id="warehouseBadgeModal">—</div>
+          </div>
+          <div class="bd">
+            <div id="warehouseModalBody"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Issue modal (mobile) -->
+  <div id="issueModal" class="overlay" role="dialog" aria-modal="true" aria-label="Segnala un problema" style="display:none;">
+    <div class="sheet">
+      <div class="shd">
+        <div class="titleCol">
+          <div class="h">Segnala un problema</div>
+          <div class="muted">Segnalazione interna. Scrivi chiaro e diretto.</div>
+        </div>
+        <button class="x" id="issueClose" aria-label="Chiudi">×</button>
+      </div>
+      <div class="sbd">
+        <div class="field">
+          <div class="muted">Dettagli</div>
+          <textarea id="issueModalText" placeholder="Es. sacchettatrice bloccata, bobina finita, ordine X in attesa…"></textarea>
+        </div>
+        <div id="issueModalFeedback" class="muted" style="font-weight:900; margin-top:6px;"></div>
+        <div style="height:10px"></div>
+        <button class="btn good" id="btnIssueSendModal" style="width:100%;">Invia segnalazione</button>
+      </div>
+    </div>
+  </div>
+
+<!-- Partial orders modal -->
+  <div id="partialModal" class="overlay" role="dialog" aria-modal="true">
+    <div class="sheet">
+      <div class="shd">
+        <div class="h">Ordini parzialmente conclusi</div>
+        <button class="x" id="partialClose" aria-label="Chiudi">×</button>
+      </div>
+      <div class="sbd" id="partialBody"></div>
+    </div>
+  </div>
+
+  
+  <!-- Signature modal -->
+  <div id="signModal" class="overlay" role="dialog" aria-modal="true">
+    <div class="sheet">
+      <div class="shd">
+        <div class="h">Conclusione · Firma</div>
+        <button class="x" id="signClose" aria-label="Chiudi">×</button>
+      </div>
+      <div class="sbd">
+        <div class="stepTitle">Dichiarazione e firma</div>
+        <div class="muted" id="signContext">—</div>
+        <div style="height:10px"></div>
+        <div class="muted" style="font-weight:800;">
+          Dichiarazione: <b>dichiaro</b> che la produzione è stata eseguita secondo le procedure aziendali e i controlli previsti.
+        </div>
+        <div style="height:10px"></div>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <input id="signCheck" type="checkbox" style="width:20px;height:20px; accent-color: var(--good);" />
+          <label for="signCheck" style="font-weight:900;">Confermo la dichiarazione</label>
+        </div>
+        <div style="height:12px"></div>
+        <div style="border:1px solid var(--stroke); border-radius:18px; overflow:hidden; background: rgba(0,0,0,.02);">
+          <canvas id="signCanvas" class="signaturePad" style="width:100%; height:220px; display:block;"></canvas>
+        </div>
+        <div style="height:10px"></div>
+        <div class="row2">
+          <button class="btn" id="signClear">Pulisci firma</button>
+          <button class="btn good" id="signOk">CONCLUDI</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Reason modal -->
+  <script defer src="assets/js/core/helpers.js"></script>
+  <script defer src="assets/js/core/auth.js"></script>
+  <script defer src="assets/js/core/firebase.js"></script>
+  <script defer src="assets/js/features/hub_linea_polveri.js"></script>
+  <script defer src="assets/js/core/ui_scroll.js"></script>
+</body>
+</html>

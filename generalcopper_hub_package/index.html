@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="it" translate="no">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff"/>
+  <title>General Copper • Hub</title>
+  <link rel="stylesheet" href="assets/css/theme.css"/>
+</head>
+<body>
+  <div class="wrap" style="visibility:visible;pointer-events:auto;">
+    <header class="headerRow">
+      <div class="brand">
+        <img class="brandLogo" src="./logo%20general%20copper.png" alt="General Copper" decoding="async" loading="eager">
+        <div class="titleWrap">
+          <div class="title" aria-label="General Copper Hub">
+            <span class="titleLine">General Copper</span>
+            <span class="titleLine accent">Hub</span>
+          </div>
+          <div class="subtitle">Seleziona un’area di lavoro.</div>
+        </div>
+      </div>
+      <div class="statusRow actions">
+        <div class="pill"><span class="dot ok"></span><span>Stato: Online</span></div>
+      </div>
+    </header>
+
+    <div class="grid homeWrapOrMainContainer desktopShell">
+      <div class="desktopCol mainCol">
+        <div class="card heroCard">
+          <div class="hd">
+            <h2>Hub operativi</h2>
+            <div class="badge">Home</div>
+          </div>
+
+          <div class="bd">
+            <button class="primaryBtn" id="btnGoPolveri" aria-label="Apri hub linea polveri">Apri Hub Linea Polveri</button>
+
+            <div style="height:12px"></div>
+
+            <div class="grid2">
+              <button class="pressCard" id="btnGoLiquidi" aria-label="Hub linea liquidi (in configurazione)">
+                <div class="kpi">
+                  <div class="k">Linea Liquidi</div>
+                  <div class="v">In configurazione</div>
+                </div>
+              </button>
+
+              <button class="pressCard" id="btnGoGranulari" aria-label="Hub linea granulari (in configurazione)">
+                <div class="kpi">
+                  <div class="k">Linea Granulari</div>
+                  <div class="v">In configurazione</div>
+                </div>
+              </button>
+
+              <button class="pressCard" id="btnGoMagazzino" aria-label="Hub gestione magazzino (in configurazione)">
+                <div class="kpi">
+                  <div class="k">Gestione Magazzino</div>
+                  <div class="v">In configurazione</div>
+                </div>
+              </button>
+
+              <button class="pressCard" id="btnGoBuste" aria-label="Hub buste paga (in configurazione)">
+                <div class="kpi">
+                  <div class="k">Buste paga</div>
+                  <div class="v">In configurazione</div>
+                </div>
+              </button>
+            </div>
+
+            <div style="height:12px"></div>
+
+            <div class="muted">Suggerimento: oggi fai partire da qui tutti gli operatori, poi aggiungiamo i reindirizzamenti per gli altri hub quando saranno pronti.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="desktopCol sideCol">
+        <div class="card">
+          <div class="hd">
+            <h2>Note</h2>
+            <div class="badge">Roadmap</div>
+          </div>
+          <div class="bd">
+            <div class="muted">
+              Questo hub è pensato come “punto unico” su GitHub Pages: ogni pulsante può puntare a un file HTML diverso (anche in sottocartelle).
+              In futuro potrai aggiornare solo i file di logica del singolo hub, senza toccare il tema.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script defer src="assets/js/features/hub_home.js"></script>
+</body>
+</html>
