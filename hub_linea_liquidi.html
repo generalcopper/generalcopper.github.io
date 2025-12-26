@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="it" translate="no">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff"/>
+  <title>General Copper • Liquidi</title>
+  <link rel="stylesheet" href="assets/css/theme.css"/>
+</head>
+<body>
+  <div class="wrap" style="visibility:visible;pointer-events:auto;">
+    <header class="headerRow">
+      <div class="brand">
+        <img class="brandLogo" src="./logo%20general%20copper.png" alt="General Copper" decoding="async" loading="eager">
+        <div class="titleWrap">
+          <div class="title">
+            <span class="titleLine">Hub</span>
+            <span class="titleLine accent">Liquidi</span>
+          </div>
+          <div class="subtitle">Questa sezione è in configurazione: per ora è solo un reindirizzamento.</div>
+        </div>
+      </div>
+      <div class="statusRow actions">
+        <button class="iconBtn" id="btnBackHome" type="button" aria-label="Torna alla home" title="Torna alla home">
+          <span class="icon" aria-hidden="true">←</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="grid homeWrapOrMainContainer desktopShell">
+      <div class="desktopCol mainCol">
+        <div class="card heroCard">
+          <div class="hd">
+            <h2>In arrivo</h2>
+            <div class="badge">Placeholder</div>
+          </div>
+          <div class="bd">
+            <div class="muted">
+              Appena hai l’HTML definitivo di questo hub, lo metti qui (o lo punti in reindirizzamento) e la home rimane uguale.
+            </div>
+            <div style="height:12px"></div>
+            <button class="primaryBtn" id="btnBack" aria-label="Torna alla home">Torna alla Home</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script defer>
+    (function(){
+      function goHome(){ window.location.href = "./index.html"; }
+      var b = document.getElementById("btnBack");
+      if(b) b.addEventListener("click", goHome);
+      var h = document.getElementById("btnBackHome");
+      if(h) h.addEventListener("click", goHome);
+    })();
+  </script>
+</body>
+</html>
